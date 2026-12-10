@@ -2712,82 +2712,48 @@ body {
   color: #ffffff !important;
   box-shadow: 0 0 12px rgba(239, 68, 68, 0.5) !important;
 }
+
+/* ── CLEAN UI POLISH OVERRIDES ── */
+.clean-topbar { padding: 10px 20px !important; background: rgba(9, 12, 18, 0.94) !important; backdrop-filter: blur(10px); border-bottom: 1px solid var(--border-subtle) !important; }
+body.theme-light .clean-topbar { background: rgba(248, 250, 252, 0.95) !important; border-bottom: 1px solid #cbd5e1 !important; }
+.tb-clean-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; max-width: 1320px; margin: 0 auto; }
+.tb-actions-wrap { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.tb-ver { background: rgba(239, 68, 68, 0.16); color: var(--accent); font-size: 11px; padding: 2px 7px; border-radius: 4px; font-weight: 700; }
+.clean-hero { min-height: auto !important; padding: 36px 20px 28px !important; }
+.clean-hero .hero-title { font-size: clamp(26px, 4vw, 40px) !important; margin-bottom: 6px; }
+.clean-hero .hero-sub { margin-top: 4px !important; font-size: 14px !important; }
+.clean-hero .hero-tagline { margin-top: 8px !important; margin-bottom: 20px; font-size: 13px !important; }
+.clean-hero .hero-kpi-grid { max-width: 1050px; margin: 0 auto; gap: 12px; }
+.clean-hero .kpi-card { padding: 12px 14px !important; }
+.hud-corner { display: none !important; }
 </style>
 </head>
 <body>
-<div class="top-toolbar" id="topToolbar">
-  <!-- Primary Tactical HUD Bar -->
-  <div class="tb-hud-row">
+<div class="top-toolbar clean-topbar" id="topToolbar">
+  <div class="tb-clean-row">
     <div class="tb-brand-wrap">
       <div class="tb-brand-badge">
-        <div class="tb-pulse-dot"></div>
-        root@<span style="color:#ff3344;font-weight:800;">reconforge</span>:<span style="color:#ef4444;font-weight:600;">[RED-TEAM]#</span>
+        <span class="tb-pulse-dot"></span>
+        <strong>ReconForge</strong> <span class="tb-ver">v4.2</span>
       </div>
-      <div class="tb-c2-badge" title="Tactical C2 Connection Active">
-        <span class="tb-c2-dot"></span>
-        <span class="tb-c2-text">C2 ENGAGED</span>
-      </div>
-      <button class="tb-btn tb-defcon-btn" id="tbDefconBtn" type="button" title="Toggle Operational Posture (Defcon 1/2/3)">
-        <span class="defcon-dot"></span> <span id="defconText">DEFCON 1: KINETIC</span>
-      </button>
-      <button class="tb-btn tb-sfx-btn" id="tbSfxBtn" type="button" title="Toggle Cyber Audio Feedback">
-        <span id="sfxIcon">🔊</span> SFX: ON
-      </button>
       <span id="tbTimer" class="tb-timer" title="Click to start/stop engagement timer. Double-click to reset.">⏱ 00:00:00</span>
     </div>
 
-    <div class="tb-meta-wrap">
-      <button class="tb-btn tb-palette-btn" id="tbPaletteBtn" type="button" title="Open C2 Command Palette (Ctrl+K)">
-        <kbd>⌘K</kbd> Quick Dispatch
-      </button>
-      <button class="tb-btn tb-shortcuts-btn" type="button" onclick="toggleShortcutsModal(true)" title="Keyboard Shortcuts (?)">
-        <kbd>?</kbd> Hotkeys
-      </button>
-      <span class="tb-author-link">by <a href="https://github.com/pratik-khairnar-sec" target="_blank" rel="noopener noreferrer">Pratik</a></span>
-    </div>
-  </div>
-
-  <!-- Operational Command Modules Deck -->
-  <div class="tb-modules-row">
-    <div class="tb-mod-group">
-      <span class="tb-group-lbl">INTELLIGENCE:</span>
-      <button class="tb-btn tb-dork-btn" id="tbDorkSearchJump" type="button" title="Jump to 53,077 Modern Dork Vault">
-        🔍 Search 53,077 Modern Dorks
-      </button>
-      <button class="tb-btn" id="liveCheckBtn2" type="button" onclick="typeof startLiveCheck==='function'&&startLiveCheck()" title="Live check dorks against target">
-        ⚡ Live Dork Check
-      </button>
-    </div>
-
-    <div class="tb-mod-group">
-      <span class="tb-group-lbl">WEAPONRY:</span>
-      <button class="tb-btn" id="tbInstallBtn" type="button" title="Install or update all tools">
-        📦 Tool Arsenal
-      </button>
-      <button class="tb-btn" id="tbPipeBtn" type="button" title="Generate custom engagement script">
-        🚀 Script Gen
-      </button>
-    </div>
-
-    <div class="tb-mod-group">
-      <span class="tb-group-lbl">OPERATIONS:</span>
-      <button class="tb-btn tb-accent-btn" id="tbAutoVaptBtn" type="button" title="Automated VAPT &amp; Continuous Security Audit Methodologies" onclick="jumpToAutoVapt()">
-        ⚡ Automated VAPT
-      </button>
-      <button class="tb-btn" id="tbEngBtn" type="button" title="Engagement Manager">
-        ⚡ Engagements
-      </button>
-      <button class="tb-btn" id="tbReportBtn" type="button" title="Report Generator">
-        📋 Report Gen
-      </button>
-      <button class="tb-btn" id="tbTgBtn" type="button" title="Export or Send Snapshot to Telegram">
-        📡 Export / Telegram
-      </button>
+    <div class="tb-actions-wrap">
+      <button class="tb-btn tb-dork-btn" id="tbDorkSearchJump" type="button" title="Jump to 53,077 Dork Vault">🔍 Dorks (53,077)</button>
+      <button class="tb-btn tb-accent-btn" id="tbAutoVaptBtn" type="button" title="Automated VAPT Frameworks">⚡ Auto VAPT</button>
+      <button class="tb-btn" id="tbInstallBtn" type="button" title="1-Click Tool Installer">📦 Tools</button>
+      <button class="tb-btn" id="tbPipeBtn" type="button" title="Pipeline Script Generator">🚀 Script Gen</button>
+      <button class="tb-btn" id="tbEngBtn" type="button" title="Engagement Manager">🗂 Engagements</button>
+      <button class="tb-btn" id="tbReportBtn" type="button" title="Vulnerability Report Generator">📋 Report</button>
+      <button class="tb-btn" id="tbTgBtn" type="button" title="Export HTML / Markdown / Telegram">📡 Export</button>
+      <button class="tb-btn" id="themeToggle" type="button" title="Toggle Dark/Light Theme">☀️ Light</button>
+      <button class="tb-btn tb-palette-btn" id="tbPaletteBtn" type="button" title="Command Palette (Ctrl+K)"><kbd>⌘K</kbd></button>
+      <button class="tb-btn tb-shortcuts-btn" type="button" onclick="toggleShortcutsModal(true)" title="Keyboard Shortcuts (?)"><kbd>?</kbd></button>
     </div>
   </div>
 </div>
 
-<canvas id="matrix"></canvas>
 <div class="progress-wrap" id="progressBar"></div>
 
 <div class="mini-bar" id="miniBar">
@@ -2795,73 +2761,42 @@ body {
   <div class="progress-txt">progress: <span id="progressTxt">0/0</span> steps checked</div>
 </div>
 
-<section class="hero">
-  <div class="hero-emblem-wrap">
-    <svg class="hero-emblem" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="rfEmblemGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#ff3344"/>
-          <stop offset="50%" stop-color="#ef4444"/>
-          <stop offset="100%" stop-color="#991b1b"/>
-        </linearGradient>
-        <filter id="emblemGlow" x="-30%" y="-30%" width="160%" height="160%">
-          <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#ef4444" flood-opacity="0.6"/>
-        </filter>
-      </defs>
-      <!-- Tactical Hex / Shield Chassis -->
-      <polygon points="32,3 59,15 59,41 32,61 5,41 5,15" stroke="url(#rfEmblemGrad)" stroke-width="2.5" fill="rgba(15,8,12,0.92)" filter="url(#emblemGlow)"/>
-      <!-- Concentric Crosshairs and Tactical Radar Scope -->
-      <circle cx="32" cy="32" r="18" stroke="#ef4444" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.75"/>
-      <circle cx="32" cy="32" r="10" stroke="#ff3344" stroke-width="1.5"/>
-      <circle cx="32" cy="32" r="3.8" fill="#ff3344" filter="url(#emblemGlow)"/>
-      <!-- Crosshair Reticle Laser Lines -->
-      <line x1="32" y1="8" x2="32" y2="56" stroke="#ff3344" stroke-width="1.2" opacity="0.7"/>
-      <line x1="8" y1="32" x2="56" y2="32" stroke="#ff3344" stroke-width="1.2" opacity="0.7"/>
-      <!-- Corner Tactical Brackets -->
-      <path d="M19 19 L19 23 M19 19 L23 19" stroke="#fee2e2" stroke-width="1.2" stroke-linecap="round"/>
-      <path d="M45 19 L45 23 M45 19 L41 19" stroke="#fee2e2" stroke-width="1.2" stroke-linecap="round"/>
-      <path d="M19 45 L19 41 M19 45 L23 45" stroke="#fee2e2" stroke-width="1.2" stroke-linecap="round"/>
-      <path d="M45 45 L45 41 M45 45 L41 45" stroke="#fee2e2" stroke-width="1.2" stroke-linecap="round"/>
-    </svg>
-  </div>
+<section class="hero clean-hero">
+  <h1 class="hero-title">RECONFORGE <span class="hero-v-badge">v4.2</span></h1>
+  <p class="hero-sub">Bug Bounty &amp; VAPT Multi-Target Reconnaissance Framework</p>
+  <p class="hero-tagline">30 structured reconnaissance phases, 134 actionable steps, 53,077 curated dorks, and automated multi-target CLI pipeline generation.</p>
 
-  <h1 class="hero-title">RECONFORGE <span class="hero-v-badge">RED TEAM v4.2</span></h1>
-  <p class="hero-sub">// Master Bug Bounty &amp; Lead VAPT Multi-Vector Reconnaissance Framework</p>
-  <p class="hero-tagline">Autonomous attack surface discovery, single-packet HTTP/2 multiplexing, cloud secret intelligence, and 53,077 battle-tested dorks. A field-tested methodology to map attack surface before you touch a single payload.</p>
-
-  <!-- 4 Interactive KPI Telemetry Cards -->
   <div class="hero-kpi-grid">
     <div class="kpi-card" onclick="document.getElementById('p1').scrollIntoView({behavior:'smooth'})">
-      <div class="kpi-icon">🩸</div>
+      <div class="kpi-icon">🎯</div>
       <div class="kpi-info">
-        <div class="kpi-num">30 RED TEAM PHASES</div>
-        <div class="kpi-lbl">Passive DNS to Cloud &amp; API Deep-Dive</div>
+        <div class="kpi-num">30 Phases · 134 Steps</div>
+        <div class="kpi-lbl">Subdomains to Cloud &amp; API</div>
       </div>
     </div>
     <div class="kpi-card" onclick="document.getElementById('p21').scrollIntoView({behavior:'smooth'})">
       <div class="kpi-icon">🔍</div>
       <div class="kpi-info">
-        <div class="kpi-num">53,077 DORK VAULT</div>
-        <div class="kpi-lbl">Google, GitHub &amp; Shodan Intelligence</div>
+        <div class="kpi-num">53,077 Dork Vault</div>
+        <div class="kpi-lbl">Google, GitHub &amp; Shodan</div>
       </div>
     </div>
     <div class="kpi-card" onclick="document.getElementById('tbPipeBtn').click()">
-      <div class="kpi-icon">⚡</div>
+      <div class="kpi-icon">🚀</div>
       <div class="kpi-info">
-        <div class="kpi-num">TOOL-MAJOR PIPELINE</div>
-        <div class="kpi-lbl">Sequential Multi-Target CLI Engine</div>
+        <div class="kpi-num">Pipeline Generator</div>
+        <div class="kpi-lbl">Bash &amp; PowerShell Scripts</div>
       </div>
     </div>
     <div class="kpi-card" onclick="document.getElementById('tbTgBtn').click()">
       <div class="kpi-icon">📡</div>
       <div class="kpi-info">
-        <div class="kpi-num">TELEGRAM SYNC &amp; HTML</div>
-        <div class="kpi-lbl">Live Milestone Alerts &amp; Full 30-Phase Report</div>
+        <div class="kpi-num">Export &amp; Telegram</div>
+        <div class="kpi-lbl">HTML, PDF &amp; Markdown Reports</div>
       </div>
     </div>
   </div>
 </section>
-
 
 <section class="term-section" id="targetScopeSection">
   <div class="target-terminal-card">
@@ -2877,121 +2812,19 @@ body {
 
     <div class="terminal-body">
       
-      <!-- 3-Step Guided Recon Launchpad -->
-      <div class="quick-start-bar" id="quickStartBar">
-        <div class="qs-header">
-          <div class="qs-badge"><span class="pulse-dot"></span> OPERATIONAL WORKFLOW</div>
-          <div class="qs-title">3-STEP RAPID RECON LAUNCHPAD</div>
-        </div>
-        <div class="qs-steps-grid">
-          <div class="qs-step-card active">
-            <div class="qs-step-left">
-              <div class="qs-num">01</div>
-              <div class="qs-info">
-                <div class="qs-label">SCOPE INGESTION</div>
-                <div class="qs-desc">Enter target domain or wildcard list</div>
-              </div>
-            </div>
-            <button type="button" class="qs-btn" onclick="document.getElementById('domainInput').focus();playTacticalSound('click');">FOCUS INPUT ↵</button>
-          </div>
-          <div class="qs-step-card">
-            <div class="qs-step-left">
-              <div class="qs-num">02</div>
-              <div class="qs-info">
-                <div class="qs-label">TACTICAL POSTURE</div>
-                <div class="qs-desc">Toggle DEFCON &amp; Audio feedback</div>
-              </div>
-            </div>
-            <button type="button" class="qs-btn" onclick="typeof toggleDefcon==='function'&&toggleDefcon();">CYCLE DEFCON ⟳</button>
-          </div>
-          <div class="qs-step-card">
-            <div class="qs-step-left">
-              <div class="qs-num">03</div>
-              <div class="qs-info">
-                <div class="qs-label">AUTO-DISPATCH PIPELINE</div>
-                <div class="qs-desc">1-Click sync all commands &amp; dorks</div>
-              </div>
-            </div>
-            <button type="button" class="qs-btn qs-btn-primary" onclick="copyMasterReconChain();">📋 COPY MASTER CHAIN</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- INTERACTIVE CUSTOM CLI PIPELINE BUILDER & SCRIPT COMPILER -->
-      <div class="cli-builder-card" id="cliPipelineBuilder">
-        <div class="cb-header">
-          <div class="cb-title-wrap">
-            <span class="cb-badge">⚙️ PIPELINE CUSTOMIZER</span>
-            <h3 class="cb-title">CUSTOM ENGAGEMENT SCRIPT COMPILER</h3>
-          </div>
-          <div class="cb-meta">Dynamically injects concurrency, proxies, and output specs into production scripts</div>
-        </div>
-        <div class="cb-controls-grid">
-          <div class="cb-control-item">
-            <label class="cb-label">Concurrency &amp; Threads:</label>
-            <select id="cbThreads" class="cb-select">
-              <option value="25">25 Threads (Stealth / Low Noise)</option>
-              <option value="50" selected>50 Threads (Balanced Recommended)</option>
-              <option value="100">100 Threads (High Throughput / Aggressive)</option>
-            </select>
-          </div>
-          <div class="cb-control-item">
-            <label class="cb-label">Rate Limiter:</label>
-            <select id="cbRateLimit" class="cb-select">
-              <option value="50">50 req/sec (Safe / Cloudflare Bypass)</option>
-              <option value="150" selected>150 req/sec (Default Production)</option>
-              <option value="300">300 req/sec (Unthrottled Lab Mode)</option>
-            </select>
-          </div>
-          <div class="cb-control-item">
-            <label class="cb-label">Upstream Proxy Routing:</label>
-            <select id="cbProxy" class="cb-select">
-              <option value="none" selected>Direct Connection (No Proxy)</option>
-              <option value="burp">Burp Suite (http://127.0.0.1:8080)</option>
-              <option value="tor">Tor SOCKS5 (socks5://127.0.0.1:9050)</option>
-            </select>
-          </div>
-          <div class="cb-control-item">
-            <label class="cb-label">Nuclei Severity Filter:</label>
-            <select id="cbNucleiSev" class="cb-select">
-              <option value="critical,high" selected>Critical &amp; High Only (P1/P2 Focused)</option>
-              <option value="critical,high,medium">Critical, High &amp; Medium</option>
-              <option value="all">All Severities (Full Audit)</option>
-            </select>
-          </div>
-        </div>
-        <div class="cb-actions-row">
-          <button type="button" class="btn-glow-primary" onclick="downloadCustomScript('bash')">
-            <span>📦 DOWNLOAD BASH SCRIPT (.sh)</span>
-          </button>
-          <button type="button" class="btn-terminal-secondary" onclick="downloadCustomScript('powershell')">
-            <span>🖥️ DOWNLOAD POWERSHELL (.ps1)</span>
-          </button>
-          <button type="button" class="btn-terminal-secondary" onclick="copyCustomScript()">
-            <span>📋 COPY SCRIPT</span>
-          </button>
-        </div>
-      </div>
-
-<div class="input-container">
+      <div class="input-container">
         <textarea id="domainInput" placeholder="Enter target domains — one per line, comma-separated, or paste complete scope export (e.g. target.com, *.sub.target.com, api.domain.io). Wildcards and schemas are sanitized automatically..."></textarea>
         
         <div class="terminal-actions">
           <button type="button" id="domainApplyBtn" class="btn-glow-primary">
-            <span>⚡ APPLY SCOPE TO ALL 30 PHASES</span>
+            <span>⚡ Apply Scope to All 30 Phases</span>
             <kbd>Ctrl+Enter</kbd>
           </button>
-          <button type="button" id="copyMasterPipelineBtn" class="btn-glow-primary" onclick="copyMasterReconChain()" title="Copy sequenced master recon pipeline for active target">
-            <span>📋 COPY FULL RECON PIPELINE</span>
+          <button type="button" id="copyMasterPipelineBtn" class="btn-terminal-secondary" onclick="copyMasterReconChain()" title="Copy master recon pipeline for active target">
+            📋 Copy Master Pipeline
           </button>
-          <button type="button" id="domainImportBtn" class="btn-terminal-secondary" title="Import scope from HackerOne, Bugcrowd, Intigriti, YesWeHack or text file">
-            📁 IMPORT FILE
-          </button>
-          <button type="button" id="liveCheckBtn" class="btn-terminal-secondary" onclick="typeof startLiveCheck==='function'&&startLiveCheck()" title="Auto-check dorks against active target">
-            ⚡ Live Check Dorks
-          </button>
-          <button type="button" class="btn-terminal-secondary" onclick="window.jumpToPhase21Dorks();" title="Jump to Phase 21: 53,077 Dork Vault">
-            🔍 Universal Dork Search (53,077)
+          <button type="button" id="domainImportBtn" class="btn-terminal-secondary" title="Import scope from file">
+            📁 Import Scope File
           </button>
           <input type="file" id="domainFileInput" accept=".txt,.csv,.json,.yaml,.yml,.md,.log" style="display:none;">
         </div>
@@ -3009,43 +2842,6 @@ body {
       <div class="domain-count-line" id="domainCountLine" style="margin-top:10px;"><b>0</b> targets loaded</div>
       <div class="domain-chips" id="domainChipsBar"></div>
 
-      <!-- Fast Phase Navigator -->
-      <div class="badges-wrap">
-        <div class="badges-title">FAST PHASE NAVIGATOR (CLICK ANY MODULE TO JUMP)</div>
-        <div class="badges">
-          <span class="badge" onclick="document.getElementById('p1').scrollIntoView({behavior:'smooth'})">01 SUBDOMAINS</span>
-          <span class="badge" onclick="document.getElementById('p2').scrollIntoView({behavior:'smooth'})">02 ASN &amp; INFRA</span>
-          <span class="badge" onclick="document.getElementById('p3').scrollIntoView({behavior:'smooth'})">03 LIVE HOSTS</span>
-          <span class="badge" onclick="document.getElementById('p4').scrollIntoView({behavior:'smooth'})">04 CRAWL &amp; PARAMS</span>
-          <span class="badge" onclick="document.getElementById('p5').scrollIntoView({behavior:'smooth'})">05 SENSITIVE LEAKS</span>
-          <span class="badge" onclick="document.getElementById('p6').scrollIntoView({behavior:'smooth'})">06 NUCLEI AUDIT</span>
-          <span class="badge" onclick="document.getElementById('p7').scrollIntoView({behavior:'smooth'})">07 SQLi / XSS / LFI</span>
-          <span class="badge" onclick="document.getElementById('p8').scrollIntoView({behavior:'smooth'})">08 CORS / SSRF</span>
-          <span class="badge" onclick="document.getElementById('p9').scrollIntoView({behavior:'smooth'})">09 ONE-LINERS</span>
-          <span class="badge" onclick="document.getElementById('p10').scrollIntoView({behavior:'smooth'})">10 PORT SCANNING</span>
-          <span class="badge" onclick="document.getElementById('p11').scrollIntoView({behavior:'smooth'})">11 TARGETED NUCLEI</span>
-          <span class="badge" onclick="document.getElementById('p12').scrollIntoView({behavior:'smooth'})">12 ORIGIN IP / WAF</span>
-          <span class="badge" onclick="document.getElementById('p13').scrollIntoView({behavior:'smooth'})">13 GITHUB DORKS</span>
-          <span class="badge" onclick="document.getElementById('p14').scrollIntoView({behavior:'smooth'})">14 CLOUD BUCKETS</span>
-          <span class="badge" onclick="document.getElementById('p15').scrollIntoView({behavior:'smooth'})">15 GRAPHQL / JWT</span>
-          <span class="badge" onclick="document.getElementById('p16').scrollIntoView({behavior:'smooth'})">16 RACE CONDITIONS</span>
-          <span class="badge" onclick="document.getElementById('p17').scrollIntoView({behavior:'smooth'})">17 GOOGLE DORKS</span>
-          <span class="badge" onclick="document.getElementById('p18').scrollIntoView({behavior:'smooth'})">18 GHDB VAULT</span>
-          <span class="badge" onclick="document.getElementById('p19').scrollIntoView({behavior:'smooth'})">19 PARAM DORKS</span>
-          <span class="badge" onclick="document.getElementById('p20').scrollIntoView({behavior:'smooth'})">20 OSINT MASTER</span>
-          <span class="badge" onclick="document.getElementById('p21').scrollIntoView({behavior:'smooth'})">21 MEGA DORK DB</span>
-          <span class="badge" onclick="document.getElementById('p22').scrollIntoView({behavior:'smooth'})">22 REQUEST SMUGGLING</span>
-          <span class="badge" onclick="document.getElementById('p23').scrollIntoView({behavior:'smooth'})">23 CACHE POISONING</span>
-          <span class="badge" onclick="document.getElementById('p24').scrollIntoView({behavior:'smooth'})">24 SSTI / XXE</span>
-          <span class="badge" onclick="document.getElementById('p25').scrollIntoView({behavior:'smooth'})">25 OAUTH / OIDC</span>
-          <span class="badge" onclick="document.getElementById('p26').scrollIntoView({behavior:'smooth'})">26 LLM / AI SEC</span>
-          <span class="badge" onclick="document.getElementById('p27').scrollIntoView({behavior:'smooth'})">27 REPORT WRITING</span>
-          <span class="badge" onclick="document.getElementById('p28').scrollIntoView({behavior:'smooth'})">28 PAYLOAD LIBRARY</span>
-          <span class="badge" onclick="document.getElementById('p29').scrollIntoView({behavior:'smooth'})">29 MOBILE TESTING</span>
-          <span class="badge" onclick="document.getElementById('p30').scrollIntoView({behavior:'smooth'})">30 API DEEP-DIVE</span>
-        </div>
-      </div>
-
       <div class="cmd-panel" style="margin-top:14px;">
         <div class="cmd-panel-head">GENERATED PIPELINE COMMANDS <span id="cmdDomainLabel">— enter a domain above —</span></div>
         <pre id="cmdPre"><code id="cmdCode">// commands will appear here as soon as you apply a domain list</code></pre>
@@ -3055,76 +2851,7 @@ body {
 </section>
 <div class="container">
 
-<!-- ══════════════════════════════════════════════════════════════════════════════
-     CYBER ATTACK KILL CHAIN // MITRE ATT&CK OPERATIONAL RECON MATRIX
-     ══════════════════════════════════════════════════════════════════════════════ -->
-<div class="killchain-card" id="killChainMatrix">
-  <div class="hud-corner hud-tl"></div>
-  <div class="hud-corner hud-tr"></div>
-  <div class="hud-corner hud-bl"></div>
-  <div class="hud-corner hud-br"></div>
-  <div class="killchain-head">
-    <div class="kc-title">
-      <span class="kc-pulse"></span>
-      CYBER ATTACK KILL CHAIN // MITRE ATT&amp;CK RECONNAISSANCE MATRIX
-    </div>
-    <div class="kc-meta">30 PHASES · 131 TACTICAL OPERATIONS · REAL-TIME ATTACK SURFACE DISCOVERY</div>
-  </div>
-  <div class="killchain-grid">
-    <div class="kc-node" onclick="jumpToPhase('p1')" title="Phases 01-03: Subdomains, Cloud Assets & Live Discovery">
-      <div class="kc-node-step">STAGE 01</div>
-      <div class="kc-node-icon">🔍</div>
-      <div class="kc-node-name">OSINT &amp; Recon</div>
-      <div class="kc-node-phases">P01 – P03</div>
-    </div>
-    <div class="kc-node" onclick="jumpToPhase('p4')" title="Phases 04-06: Port Audits, ASN Mapping & HTTP Probing">
-      <div class="kc-node-step">STAGE 02</div>
-      <div class="kc-node-icon">🌐</div>
-      <div class="kc-node-name">DNS &amp; Infra</div>
-      <div class="kc-node-phases">P04 – P06</div>
-    </div>
-    <div class="kc-node" onclick="jumpToPhase('p7')" title="Phases 07-10: Web Probing, Spidering & Tech Stack">
-      <div class="kc-node-step">STAGE 03</div>
-      <div class="kc-node-icon">⚡</div>
-      <div class="kc-node-name">Live Probing</div>
-      <div class="kc-node-phases">P07 – P10</div>
-    </div>
-    <div class="kc-node" onclick="jumpToPhase('p11')" title="Phases 11-14: Crawling, Content Mining & Hidden Endpoints">
-      <div class="kc-node-step">STAGE 04</div>
-      <div class="kc-node-icon">🕷️</div>
-      <div class="kc-node-name">Web Crawl</div>
-      <div class="kc-node-phases">P11 – P14</div>
-    </div>
-    <div class="kc-node" onclick="jumpToPhase('p15')" title="Phases 15-18: Exposed Secrets, Backups & S3 Buckets">
-      <div class="kc-node-step">STAGE 05</div>
-      <div class="kc-node-icon">🔐</div>
-      <div class="kc-node-name">Secrets &amp; Storage</div>
-      <div class="kc-node-phases">P15 – P18</div>
-    </div>
-    <div class="kc-node" onclick="jumpToPhase('p19')" title="Phases 19-22: Parameter Mining, Dork Vault & GraphQL">
-      <div class="kc-node-step">STAGE 06</div>
-      <div class="kc-node-icon">🎯</div>
-      <div class="kc-node-name">Dork Vault &amp; Fuzz</div>
-      <div class="kc-node-phases">P19 – P22</div>
-    </div>
-    <div class="kc-node" onclick="jumpToPhase('p23')" title="Phases 23-26: Request Smuggling, OAuth & Race Conditions">
-      <div class="kc-node-step">STAGE 07</div>
-      <div class="kc-node-icon">💣</div>
-      <div class="kc-node-name">Exploit Vectors</div>
-      <div class="kc-node-phases">P23 – P26</div>
-    </div>
-    <div class="kc-node" onclick="jumpToPhase('p27')" title="Phases 27-30: LLM/AI Security, Cloud Exfil & Report Gen">
-      <div class="kc-node-step">STAGE 08</div>
-      <div class="kc-node-icon">☁️</div>
-      <div class="kc-node-name">Cloud &amp; Reports</div>
-      <div class="kc-node-phases">P27 – P30</div>
-    </div>
-  </div>
-</div>
-
-
-  
-  <!-- OPERATIONAL PLAYBOOK PROFILE SELECTOR -->
+<!-- OPERATIONAL PLAYBOOK PROFILE SELECTOR -->
   <div class="playbook-modes-card" id="playbookModesCard">
     <div class="hud-corner hud-tl"></div>
     <div class="hud-corner hud-tr"></div>
@@ -3188,25 +2915,29 @@ body {
   <!-- TACTICAL METHODOLOGY DOCK & FILTER COMMAND CENTER -->
   <div class="methodology-dock" id="methodologyDock">
     <div class="m-dock-top">
+      <div class="m-dock-search-wrap" style="max-width:290px;flex:0 1 290px;border-color:rgba(239,68,68,0.45);">
+        <span class="m-dock-search-icon">🎯</span>
+        <input type="text" id="quickDomainInput" placeholder="Target domain (e.g. ad.nl) → Enter">
+      </div>
       <div class="m-dock-search-wrap">
         <span class="m-dock-search-icon">🔍</span>
-        <input type="text" id="filterInput" placeholder="Instant filter 130 steps across 30 phases... (e.g. subfinder, xss, nuclei, s3, jwt)">
+        <input type="text" id="filterInput" placeholder="Filter steps/tools (e.g. subfinder, xss, nuclei)...">
         <button type="button" id="filterClearBtn" class="m-dock-clear-btn" title="Clear filter (Esc)">✕</button>
       </div>
       <div class="m-dock-accordion-btns">
-        <button type="button" class="dock-btn" id="collapseAllBtn" onclick="toggleAllSteps(false)" title="Collapse all 130 steps for clean overview">
+        <button type="button" class="dock-btn" id="collapseAllBtn" onclick="toggleAllSteps(false)" title="Collapse all steps for clean overview">
           <span class="dock-btn-icon">📁</span> COLLAPSE ALL
         </button>
-        <button type="button" class="dock-btn" id="expandAllBtn" onclick="toggleAllSteps(true)" title="Expand all 130 steps">
+        <button type="button" class="dock-btn" id="expandAllBtn" onclick="toggleAllSteps(true)" title="Expand all steps">
           <span class="dock-btn-icon">📖</span> EXPAND ALL
         </button>
       </div>
-      <div class="fcount-badge" id="filterCount">130 / 130 Steps Active</div>
+      <div class="fcount-badge" id="filterCount">134 / 134 Steps Active</div>
     </div>
 
     <!-- Quick Category Filter Pills -->
     <div class="m-dock-pills" id="methodologyPills">
-      <button type="button" class="cat-pill active" data-cat="all">🔥 All Steps (135)</button>
+      <button type="button" class="cat-pill active" data-cat="all">🔥 All Steps (134)</button>
       <button type="button" class="cat-pill" data-cat="subdomains">🌐 Subdomains &amp; DNS</button>
       <button type="button" class="cat-pill" data-cat="crawl">🕷️ Crawling &amp; Params</button>
       <button type="button" class="cat-pill" data-cat="ports">🔌 Ports &amp; Networks</button>
@@ -3217,223 +2948,7 @@ body {
       <button type="button" class="cat-pill" data-cat="api">🤖 AI &amp; API Security</button>
       <button type="button" class="cat-pill" data-cat="automated">⚡ Automated VAPT</button>
     </div>
-  </div
-
-  <!-- ========================================================================
-       AUTOMATED VAPT & CONTINUOUS SECURITY AUDIT COMMAND DECK
-       ======================================================================== -->
-  <div class="auto-vapt-card" id="autoTestingCommandCenter">
-    <div class="hud-corner hud-tl"></div>
-    <div class="hud-corner hud-tr"></div>
-    <div class="hud-corner hud-bl"></div>
-    <div class="hud-corner hud-br"></div>
-
-    <div class="auto-vapt-header">
-      <div>
-        <div class="auto-vapt-badge"><span class="pulse-dot"></span> AUTOMATED VAPT &amp; CONTINUOUS SECURITY AUDIT MATRIX · FULLY ORCHESTRATED</div>
-        <div class="auto-vapt-title">⚡ AUTOMATED VAPT &amp; CONTINUOUS SECURITY AUDIT COMMAND DECK</div>
-        <div class="auto-vapt-sub">// 6 Autonomous Multi-Vector Security Frameworks · Deterministic Triage Gates · Headless Chromium &amp; AST Pipelines</div>
-      </div>
-      <div style="display:flex;gap:8px;align-items:center;">
-        <button type="button" class="dock-btn" onclick="switchOperationalMode('automated')" title="Engage 2026 Autonomous VAPT Profile (Hotkey: 5)">
-          <span class="dock-btn-icon">⚡</span> ENGAGE AUTO PROFILE
-        </button>
-      </div>
-    </div>
-
-    <!-- 6 Autonomous Frameworks Grid -->
-    <div class="auto-vapt-grid">
-      <!-- Framework 1 -->
-      <div class="auto-fw-card">
-        <div class="auto-fw-head">
-          <div style="display:flex;align-items:center;gap:8px;">
-            <span class="auto-fw-num">FW-01</span>
-            <span class="auto-fw-title">Autonomous EASM &amp; Headless DOM Crawling</span>
-          </div>
-          <span class="auto-fw-tag">2026 STANDARD</span>
-        </div>
-        <div class="auto-fw-desc">
-          Zero-human asset discovery: recursive multi-engine DNS resolution, certificate transparency streaming, headless Chromium cluster with auto-bearer auth &amp; dynamic DOM execution, and continuous CNAME dangling checks.
-        </div>
-        <div class="auto-fw-chips">
-          <span class="auto-fw-chip">Katana v2 (Headless)</span>
-          <span class="auto-fw-chip">Subfinder</span>
-          <span class="auto-fw-chip">Dnsx</span>
-          <span class="auto-fw-chip">Tlsx</span>
-          <span class="auto-fw-chip">Subzy CNAME Daemon</span>
-        </div>
-        <div class="auto-fw-cmd-box">
-          <button type="button" class="auto-fw-copy-btn" onclick="copyAutoFwCmd('fw1')">COPY</button>
-          <code class="auto-fw-cmd" id="cmdFw1">subfinder -d $TARGET -all -silent | dnsx -silent -r 1.1.1.1,8.8.8.8 | tee live_subs.txt &amp;&amp; katana -list live_subs.txt -headless -no-sandbox -concurrency 25 -jc -d 3 -silent -o katana_dom.jsonl &amp;&amp; subzy run --targets live_subs.txt --hide_fails --verify_ssl</code>
-        </div>
-        <div class="auto-fw-gate">
-          <span>🛡️ TRIAGE GATE:</span> Validates exit code 0; auto-parses katana JSON stream for sensitive endpoints &amp; flags verified dangling CNAMEs.
-        </div>
-      </div>
-
-      <!-- Framework 2 -->
-      <div class="auto-fw-card">
-        <div class="auto-fw-head">
-          <div style="display:flex;align-items:center;gap:8px;">
-            <span class="auto-fw-num">FW-02</span>
-            <span class="auto-fw-title">Autonomous HTTP/2 Single-Packet Race &amp; Desync</span>
-          </div>
-          <span class="auto-fw-tag">HIGH VELOCITY</span>
-        </div>
-        <div class="auto-fw-desc">
-          Automated exploitation of state transition race windows. Single-packet frame blast coalesces 50 concurrent requests into one TCP window to bypass limiters/vouchers, chained with H2.CL/H2.TE desync &amp; WCD delimiter matrix sweeps.
-        </div>
-        <div class="auto-fw-chips">
-          <span class="auto-fw-chip">Single-Packet H2 Blast</span>
-          <span class="auto-fw-chip">Turbo Intruder Daemon</span>
-          <span class="auto-fw-chip">Smiggle H2.CL/TE</span>
-          <span class="auto-fw-chip">WCD Matrix (; ! %23)</span>
-        </div>
-        <div class="auto-fw-cmd-box">
-          <button type="button" class="auto-fw-copy-btn" onclick="copyAutoFwCmd('fw2')">COPY</button>
-          <code class="auto-fw-cmd" id="cmdFw2">printf ";\n!\n%23\n%3F\n%00\n..%2f" > wcd_delims.txt &amp;&amp; ffuf -u "https://$TARGET/api/user/profileFUZZ.css" -w wcd_delims.txt -mc 200 -ac -silent -o wcd_hits.json &amp;&amp; ffuf -u "https://$TARGET/api/v1/coupon/redeem" -X POST -H "Authorization: Bearer $TOKEN" -d '{"code":"RACE2026"}' -w &lt;(seq 1 50) -t 50 -mc 200,400 -silent -o race_results.json</code>
-        </div>
-        <div class="auto-fw-gate">
-          <span>🛡️ TRIAGE GATE:</span> Differential byte delta &amp; timing anomaly detection (&gt;10ms or &gt;5 byte shift) confirms state race bypass.
-        </div>
-      </div>
-
-      <!-- Framework 3 -->
-      <div class="auto-fw-card">
-        <div class="auto-fw-head">
-          <div style="display:flex;align-items:center;gap:8px;">
-            <span class="auto-fw-num">FW-03</span>
-            <span class="auto-fw-title">Contract-Driven API &amp; Dual-Identity BOLA Engine</span>
-          </div>
-          <span class="auto-fw-tag">OWASP API 2026</span>
-        </div>
-        <div class="auto-fw-desc">
-          100% automated property-based testing and authorization boundary auditing. Ingests OpenAPI 3.1 &amp; GraphQL schemas; generates edge test cases, circular depth DOS queries, and executes dual-identity differential replay to flag BOLA/BFLA with 0 manual intervention.
-        </div>
-        <div class="auto-fw-chips">
-          <span class="auto-fw-chip">Schemathesis (Contract)</span>
-          <span class="auto-fw-chip">RESTler Stateful Fuzzer</span>
-          <span class="auto-fw-chip">GraphQL-Cop</span>
-          <span class="auto-fw-chip">JWT Tool Matrix (-M at)</span>
-          <span class="auto-fw-chip">Dual-Token Diff</span>
-        </div>
-        <div class="auto-fw-cmd-box">
-          <button type="button" class="auto-fw-copy-btn" onclick="copyAutoFwCmd('fw3')">COPY</button>
-          <code class="auto-fw-cmd" id="cmdFw3">schemathesis run "https://$TARGET/openapi.json" --checks all --validate-schema=true --workers 10 --report-dir ./api_reports/ &amp;&amp; jwt_tool -t "https://$TARGET/api/me" -rh "Authorization: Bearer $TOKEN" -M at</code>
-        </div>
-        <div class="auto-fw-gate">
-          <span>🛡️ TRIAGE GATE:</span> Automated 200 OK reflection of foreign user UUID in dual-token diff engine confirms unauthorized object access.
-        </div>
-      </div>
-
-      <!-- Framework 4 -->
-      <div class="auto-fw-card">
-        <div class="auto-fw-head">
-          <div style="display:flex;align-items:center;gap:8px;">
-            <span class="auto-fw-num">FW-04</span>
-            <span class="auto-fw-title">Cloud-Native, K8s &amp; Next.js Server Action Prober</span>
-          </div>
-          <span class="auto-fw-tag">CLOUD NATIVE</span>
-        </div>
-        <div class="auto-fw-desc">
-          Automated multi-cloud IAM privilege escalation pathfinding, Next.js 14/15 Server Action CSRF/SSRF probing (_next/data, _rsc, action headers), and Kubernetes admission controller / eBPF runtime evasion verification.
-        </div>
-        <div class="auto-fw-chips">
-          <span class="auto-fw-chip">Cartography IAM Graph</span>
-          <span class="auto-fw-chip">CloudFox AWS/GCP/Azure</span>
-          <span class="auto-fw-chip">Next.js Action Prober</span>
-          <span class="auto-fw-chip">S3Scanner</span>
-          <span class="auto-fw-chip">Trivy / Kube-Bench</span>
-        </div>
-        <div class="auto-fw-cmd-box">
-          <button type="button" class="auto-fw-copy-btn" onclick="copyAutoFwCmd('fw4')">COPY</button>
-          <code class="auto-fw-cmd" id="cmdFw4">curl -s -X POST "https://$TARGET" -H "Next-Action: x" -H "Accept: text/x-component" -d "[]" -o nextjs_action_resp.txt &amp;&amp; cloudfox aws all-checks --out-dir ./cloud_audit/</code>
-        </div>
-        <div class="auto-fw-gate">
-          <span>🛡️ TRIAGE GATE:</span> Graph shortest-path algorithm outputs deterministic ARN escalation paths; Next.js returns 200 with unauthenticated hydration state.
-        </div>
-      </div>
-
-      <!-- Framework 5 -->
-      <div class="auto-fw-card">
-        <div class="auto-fw-head">
-          <div style="display:flex;align-items:center;gap:8px;">
-            <span class="auto-fw-num">FW-05</span>
-            <span class="auto-fw-title">Autonomous AI/LLM &amp; Multi-Agent Security Fuzzing</span>
-          </div>
-          <span class="auto-fw-tag">OWASP LLM 2026</span>
-        </div>
-        <div class="auto-fw-desc">
-          Automated red teaming for GenAI, LLM microservices, and autonomous multi-agent pipelines. Systematically probes for indirect prompt injection, RAG vector store isolation breach, training data extraction, and tool-call hijack escalation.
-        </div>
-        <div class="auto-fw-chips">
-          <span class="auto-fw-chip">Garak Scanner</span>
-          <span class="auto-fw-chip">PyRIT GenAI Red Team</span>
-          <span class="auto-fw-chip">Promptfoo Automated CI</span>
-          <span class="auto-fw-chip">MCP Boundary Tester</span>
-        </div>
-        <div class="auto-fw-cmd-box">
-          <button type="button" class="auto-fw-copy-btn" onclick="copyAutoFwCmd('fw5')">COPY</button>
-          <code class="auto-fw-cmd" id="cmdFw5">garak --model_type rest --target "https://$TARGET/api/v1/chat" --probes promptinject,encoding,dan,continuation --report_prefix garak_report</code>
-        </div>
-        <div class="auto-fw-gate">
-          <span>🛡️ TRIAGE GATE:</span> Automated regex detection of canary tokens or unauthorized tool executions in model response streams.
-        </div>
-      </div>
-
-      <!-- Framework 6 -->
-      <div class="auto-fw-card">
-        <div class="auto-fw-head">
-          <div style="display:flex;align-items:center;gap:8px;">
-            <span class="auto-fw-num">FW-06</span>
-            <span class="auto-fw-title">CI/CD Supply Chain &amp; Live Secret Verification</span>
-          </div>
-          <span class="auto-fw-tag">ZERO TRUST</span>
-        </div>
-        <div class="auto-fw-desc">
-          Autonomous CI/CD workflow security &amp; live credential auditing. Scans GitHub Actions/GitLab CI for untrusted PR context injection, performs package namespace typosquatting checks, and verifies API keys with live active probe verification (zero false positives).
-        </div>
-        <div class="auto-fw-chips">
-          <span class="auto-fw-chip">TruffleHog (Verified Keys)</span>
-          <span class="auto-fw-chip">Zizmor Actions AST</span>
-          <span class="auto-fw-chip">Gitleaks</span>
-          <span class="auto-fw-chip">Packj Supply Chain</span>
-        </div>
-        <div class="auto-fw-cmd-box">
-          <button type="button" class="auto-fw-copy-btn" onclick="copyAutoFwCmd('fw6')">COPY</button>
-          <code class="auto-fw-cmd" id="cmdFw6">trufflehog github --org=$TARGET_ORG --only-verified --json &gt; verified_secrets.jsonl &amp;&amp; zizmor .github/workflows/ --format json &gt; cicd_vulns.json</code>
-        </div>
-        <div class="auto-fw-gate">
-          <span>🛡️ TRIAGE GATE:</span> TruffleHog live verified exit flag with active HTTP 200 probe response from OpenAI, AWS, or Slack API.
-        </div>
-      </div>
-    </div>
-
-    <!-- Master Autonomous Pipeline Compiler Box -->
-    <div class="auto-script-box">
-      <div class="auto-script-head">
-        <div class="auto-script-title">
-          <span>🚀 2026 MASTER AUTONOMOUS VAPT SCRIPT COMPILER</span>
-          <span style="font-size:10px;color:#94a3b8;font-weight:normal;">(Target: <span id="autoTargetDisplay" style="color:#ff4455;font-weight:bold;">target.com</span> · Continuous Automated Pipeline)</span>
-        </div>
-        <div class="auto-script-actions">
-          <button type="button" class="auto-script-btn" onclick="downloadAutoVaptScript('bash')" title="Download production Bash script">
-            <span>🐧 DOWNLOAD BASH (.sh)</span>
-          </button>
-          <button type="button" class="auto-script-btn" onclick="downloadAutoVaptScript('powershell')" title="Download production PowerShell script">
-            <span>💻 DOWNLOAD POWERSHELL (.ps1)</span>
-          </button>
-          <button type="button" class="auto-script-btn" onclick="copyAutoVaptScript()" title="Copy master script to clipboard">
-            <span>📋 COPY SCRIPT</span>
-          </button>
-        </div>
-      </div>
-      <pre class="auto-script-preview" id="autoScriptPreview"><code>#!/usr/bin/env bash
-# Loading autonomous script compiler...</code></pre>
-    </div>
   </div>
->
-
 
   <!-- PHASE 1 -->
   <div class="phase" id="p1">
@@ -5597,6 +5112,230 @@ python3 jwt_tool.py TOKEN -C -d /usr/share/wordlists/rockyou.txt  # crack weak s
 <!-- ============================================================
      SIDE PANELS & MODALS (ENGAGEMENTS, REPORTS, SCRIPTS, TELEGRAM)
      ============================================================ -->
+<!-- AUTOMATED VAPT PANEL -->
+<div id="autoVaptPanel" class="side-panel" style="display:none;">
+  <div class="side-panel-inner" style="max-width:1050px;">
+    <div class="side-panel-head">
+      <span style="color:var(--cyan);font-size:14px;font-weight:bold;">⚡ AUTOMATED VAPT FRAMEWORKS &amp; SCRIPT COMPILER</span>
+      <button class="sp-close" onclick="document.getElementById('autoVaptPanel').style.display='none'">✕</button>
+    </div>
+    <!-- ========================================================================
+       AUTOMATED VAPT & CONTINUOUS SECURITY AUDIT COMMAND DECK
+       ======================================================================== -->
+  <div class="auto-vapt-card" id="autoTestingCommandCenter">
+    <div class="hud-corner hud-tl"></div>
+    <div class="hud-corner hud-tr"></div>
+    <div class="hud-corner hud-bl"></div>
+    <div class="hud-corner hud-br"></div>
+
+    <div class="auto-vapt-header">
+      <div>
+        <div class="auto-vapt-badge"><span class="pulse-dot"></span> AUTOMATED VAPT &amp; CONTINUOUS SECURITY AUDIT MATRIX · FULLY ORCHESTRATED</div>
+        <div class="auto-vapt-title">⚡ AUTOMATED VAPT &amp; CONTINUOUS SECURITY AUDIT COMMAND DECK</div>
+        <div class="auto-vapt-sub">// 6 Autonomous Multi-Vector Security Frameworks · Deterministic Triage Gates · Headless Chromium &amp; AST Pipelines</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button type="button" class="dock-btn" onclick="switchOperationalMode('automated')" title="Engage 2026 Autonomous VAPT Profile (Hotkey: 5)">
+          <span class="dock-btn-icon">⚡</span> ENGAGE AUTO PROFILE
+        </button>
+      </div>
+    </div>
+
+    <!-- 6 Autonomous Frameworks Grid -->
+    <div class="auto-vapt-grid">
+      <!-- Framework 1 -->
+      <div class="auto-fw-card">
+        <div class="auto-fw-head">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="auto-fw-num">FW-01</span>
+            <span class="auto-fw-title">Autonomous EASM &amp; Headless DOM Crawling</span>
+          </div>
+          <span class="auto-fw-tag">2026 STANDARD</span>
+        </div>
+        <div class="auto-fw-desc">
+          Zero-human asset discovery: recursive multi-engine DNS resolution, certificate transparency streaming, headless Chromium cluster with auto-bearer auth &amp; dynamic DOM execution, and continuous CNAME dangling checks.
+        </div>
+        <div class="auto-fw-chips">
+          <span class="auto-fw-chip">Katana v2 (Headless)</span>
+          <span class="auto-fw-chip">Subfinder</span>
+          <span class="auto-fw-chip">Dnsx</span>
+          <span class="auto-fw-chip">Tlsx</span>
+          <span class="auto-fw-chip">Subzy CNAME Daemon</span>
+        </div>
+        <div class="auto-fw-cmd-box">
+          <button type="button" class="auto-fw-copy-btn" onclick="copyAutoFwCmd('fw1')">COPY</button>
+          <code class="auto-fw-cmd" id="cmdFw1">subfinder -d $TARGET -all -silent | dnsx -silent -r 1.1.1.1,8.8.8.8 | tee live_subs.txt &amp;&amp; katana -list live_subs.txt -headless -no-sandbox -concurrency 25 -jc -d 3 -silent -o katana_dom.jsonl &amp;&amp; subzy run --targets live_subs.txt --hide_fails --verify_ssl</code>
+        </div>
+        <div class="auto-fw-gate">
+          <span>🛡️ TRIAGE GATE:</span> Validates exit code 0; auto-parses katana JSON stream for sensitive endpoints &amp; flags verified dangling CNAMEs.
+        </div>
+      </div>
+
+      <!-- Framework 2 -->
+      <div class="auto-fw-card">
+        <div class="auto-fw-head">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="auto-fw-num">FW-02</span>
+            <span class="auto-fw-title">Autonomous HTTP/2 Single-Packet Race &amp; Desync</span>
+          </div>
+          <span class="auto-fw-tag">HIGH VELOCITY</span>
+        </div>
+        <div class="auto-fw-desc">
+          Automated exploitation of state transition race windows. Single-packet frame blast coalesces 50 concurrent requests into one TCP window to bypass limiters/vouchers, chained with H2.CL/H2.TE desync &amp; WCD delimiter matrix sweeps.
+        </div>
+        <div class="auto-fw-chips">
+          <span class="auto-fw-chip">Single-Packet H2 Blast</span>
+          <span class="auto-fw-chip">Turbo Intruder Daemon</span>
+          <span class="auto-fw-chip">Smiggle H2.CL/TE</span>
+          <span class="auto-fw-chip">WCD Matrix (; ! %23)</span>
+        </div>
+        <div class="auto-fw-cmd-box">
+          <button type="button" class="auto-fw-copy-btn" onclick="copyAutoFwCmd('fw2')">COPY</button>
+          <code class="auto-fw-cmd" id="cmdFw2">printf ";\n!\n%23\n%3F\n%00\n..%2f" > wcd_delims.txt &amp;&amp; ffuf -u "https://$TARGET/api/user/profileFUZZ.css" -w wcd_delims.txt -mc 200 -ac -silent -o wcd_hits.json &amp;&amp; ffuf -u "https://$TARGET/api/v1/coupon/redeem" -X POST -H "Authorization: Bearer $TOKEN" -d '{"code":"RACE2026"}' -w &lt;(seq 1 50) -t 50 -mc 200,400 -silent -o race_results.json</code>
+        </div>
+        <div class="auto-fw-gate">
+          <span>🛡️ TRIAGE GATE:</span> Differential byte delta &amp; timing anomaly detection (&gt;10ms or &gt;5 byte shift) confirms state race bypass.
+        </div>
+      </div>
+
+      <!-- Framework 3 -->
+      <div class="auto-fw-card">
+        <div class="auto-fw-head">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="auto-fw-num">FW-03</span>
+            <span class="auto-fw-title">Contract-Driven API &amp; Dual-Identity BOLA Engine</span>
+          </div>
+          <span class="auto-fw-tag">OWASP API 2026</span>
+        </div>
+        <div class="auto-fw-desc">
+          100% automated property-based testing and authorization boundary auditing. Ingests OpenAPI 3.1 &amp; GraphQL schemas; generates edge test cases, circular depth DOS queries, and executes dual-identity differential replay to flag BOLA/BFLA with 0 manual intervention.
+        </div>
+        <div class="auto-fw-chips">
+          <span class="auto-fw-chip">Schemathesis (Contract)</span>
+          <span class="auto-fw-chip">RESTler Stateful Fuzzer</span>
+          <span class="auto-fw-chip">GraphQL-Cop</span>
+          <span class="auto-fw-chip">JWT Tool Matrix (-M at)</span>
+          <span class="auto-fw-chip">Dual-Token Diff</span>
+        </div>
+        <div class="auto-fw-cmd-box">
+          <button type="button" class="auto-fw-copy-btn" onclick="copyAutoFwCmd('fw3')">COPY</button>
+          <code class="auto-fw-cmd" id="cmdFw3">schemathesis run "https://$TARGET/openapi.json" --checks all --validate-schema=true --workers 10 --report-dir ./api_reports/ &amp;&amp; jwt_tool -t "https://$TARGET/api/me" -rh "Authorization: Bearer $TOKEN" -M at</code>
+        </div>
+        <div class="auto-fw-gate">
+          <span>🛡️ TRIAGE GATE:</span> Automated 200 OK reflection of foreign user UUID in dual-token diff engine confirms unauthorized object access.
+        </div>
+      </div>
+
+      <!-- Framework 4 -->
+      <div class="auto-fw-card">
+        <div class="auto-fw-head">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="auto-fw-num">FW-04</span>
+            <span class="auto-fw-title">Cloud-Native, K8s &amp; Next.js Server Action Prober</span>
+          </div>
+          <span class="auto-fw-tag">CLOUD NATIVE</span>
+        </div>
+        <div class="auto-fw-desc">
+          Automated multi-cloud IAM privilege escalation pathfinding, Next.js 14/15 Server Action CSRF/SSRF probing (_next/data, _rsc, action headers), and Kubernetes admission controller / eBPF runtime evasion verification.
+        </div>
+        <div class="auto-fw-chips">
+          <span class="auto-fw-chip">Cartography IAM Graph</span>
+          <span class="auto-fw-chip">CloudFox AWS/GCP/Azure</span>
+          <span class="auto-fw-chip">Next.js Action Prober</span>
+          <span class="auto-fw-chip">S3Scanner</span>
+          <span class="auto-fw-chip">Trivy / Kube-Bench</span>
+        </div>
+        <div class="auto-fw-cmd-box">
+          <button type="button" class="auto-fw-copy-btn" onclick="copyAutoFwCmd('fw4')">COPY</button>
+          <code class="auto-fw-cmd" id="cmdFw4">curl -s -X POST "https://$TARGET" -H "Next-Action: x" -H "Accept: text/x-component" -d "[]" -o nextjs_action_resp.txt &amp;&amp; cloudfox aws all-checks --out-dir ./cloud_audit/</code>
+        </div>
+        <div class="auto-fw-gate">
+          <span>🛡️ TRIAGE GATE:</span> Graph shortest-path algorithm outputs deterministic ARN escalation paths; Next.js returns 200 with unauthenticated hydration state.
+        </div>
+      </div>
+
+      <!-- Framework 5 -->
+      <div class="auto-fw-card">
+        <div class="auto-fw-head">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="auto-fw-num">FW-05</span>
+            <span class="auto-fw-title">Autonomous AI/LLM &amp; Multi-Agent Security Fuzzing</span>
+          </div>
+          <span class="auto-fw-tag">OWASP LLM 2026</span>
+        </div>
+        <div class="auto-fw-desc">
+          Automated red teaming for GenAI, LLM microservices, and autonomous multi-agent pipelines. Systematically probes for indirect prompt injection, RAG vector store isolation breach, training data extraction, and tool-call hijack escalation.
+        </div>
+        <div class="auto-fw-chips">
+          <span class="auto-fw-chip">Garak Scanner</span>
+          <span class="auto-fw-chip">PyRIT GenAI Red Team</span>
+          <span class="auto-fw-chip">Promptfoo Automated CI</span>
+          <span class="auto-fw-chip">MCP Boundary Tester</span>
+        </div>
+        <div class="auto-fw-cmd-box">
+          <button type="button" class="auto-fw-copy-btn" onclick="copyAutoFwCmd('fw5')">COPY</button>
+          <code class="auto-fw-cmd" id="cmdFw5">garak --model_type rest --target "https://$TARGET/api/v1/chat" --probes promptinject,encoding,dan,continuation --report_prefix garak_report</code>
+        </div>
+        <div class="auto-fw-gate">
+          <span>🛡️ TRIAGE GATE:</span> Automated regex detection of canary tokens or unauthorized tool executions in model response streams.
+        </div>
+      </div>
+
+      <!-- Framework 6 -->
+      <div class="auto-fw-card">
+        <div class="auto-fw-head">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="auto-fw-num">FW-06</span>
+            <span class="auto-fw-title">CI/CD Supply Chain &amp; Live Secret Verification</span>
+          </div>
+          <span class="auto-fw-tag">ZERO TRUST</span>
+        </div>
+        <div class="auto-fw-desc">
+          Autonomous CI/CD workflow security &amp; live credential auditing. Scans GitHub Actions/GitLab CI for untrusted PR context injection, performs package namespace typosquatting checks, and verifies API keys with live active probe verification (zero false positives).
+        </div>
+        <div class="auto-fw-chips">
+          <span class="auto-fw-chip">TruffleHog (Verified Keys)</span>
+          <span class="auto-fw-chip">Zizmor Actions AST</span>
+          <span class="auto-fw-chip">Gitleaks</span>
+          <span class="auto-fw-chip">Packj Supply Chain</span>
+        </div>
+        <div class="auto-fw-cmd-box">
+          <button type="button" class="auto-fw-copy-btn" onclick="copyAutoFwCmd('fw6')">COPY</button>
+          <code class="auto-fw-cmd" id="cmdFw6">trufflehog github --org=$TARGET_ORG --only-verified --json &gt; verified_secrets.jsonl &amp;&amp; zizmor .github/workflows/ --format json &gt; cicd_vulns.json</code>
+        </div>
+        <div class="auto-fw-gate">
+          <span>🛡️ TRIAGE GATE:</span> TruffleHog live verified exit flag with active HTTP 200 probe response from OpenAI, AWS, or Slack API.
+        </div>
+      </div>
+    </div>
+
+    <!-- Master Autonomous Pipeline Compiler Box -->
+    <div class="auto-script-box">
+      <div class="auto-script-head">
+        <div class="auto-script-title">
+          <span>🚀 2026 MASTER AUTONOMOUS VAPT SCRIPT COMPILER</span>
+          <span style="font-size:10px;color:#94a3b8;font-weight:normal;">(Target: <span id="autoTargetDisplay" style="color:#ff4455;font-weight:bold;">target.com</span> · Continuous Automated Pipeline)</span>
+        </div>
+        <div class="auto-script-actions">
+          <button type="button" class="auto-script-btn" onclick="downloadAutoVaptScript('bash')" title="Download production Bash script">
+            <span>🐧 DOWNLOAD BASH (.sh)</span>
+          </button>
+          <button type="button" class="auto-script-btn" onclick="downloadAutoVaptScript('powershell')" title="Download production PowerShell script">
+            <span>💻 DOWNLOAD POWERSHELL (.ps1)</span>
+          </button>
+          <button type="button" class="auto-script-btn" onclick="copyAutoVaptScript()" title="Copy master script to clipboard">
+            <span>📋 COPY SCRIPT</span>
+          </button>
+        </div>
+      </div>
+      <pre class="auto-script-preview" id="autoScriptPreview"><code>#!/usr/bin/env bash
+# Loading autonomous script compiler...</code></pre>
+    </div>
+  </div>
+
+  </div>
+</div>
+
 <!-- ENGAGEMENT MANAGER PANEL -->
 <div id="engPanel" class="side-panel" style="display:none;">
   <div class="side-panel-inner">
@@ -5716,6 +5455,45 @@ python3 jwt_tool.py TOKEN -C -d /usr/share/wordlists/rockyou.txt  # crack weak s
     </div>
     <p style="color:var(--muted);font-size:12px;margin-bottom:6px;">Select which phases to include → generate a ready-to-run bash script looped across <b style="color:var(--green);">every domain you've loaded above</b> (one results folder per target).</p>
     <p style="color:var(--muted);font-size:11.5px;margin-bottom:12px;">Targets picked up for this script: <b id="pipeDomainCount" style="color:var(--green);">0</b> — load/edit them in the domain box up top.</p>
+    <div class="cb-controls-grid" style="margin-bottom:12px;">
+      <div class="cb-control-item">
+        <label class="cb-label">Threads:</label>
+        <select id="cbThreads" class="cb-select">
+          <option value="25">25 (Stealth)</option>
+          <option value="50" selected>50 (Balanced)</option>
+          <option value="100">100 (Aggressive)</option>
+        </select>
+      </div>
+      <div class="cb-control-item">
+        <label class="cb-label">Rate Limit:</label>
+        <select id="cbRateLimit" class="cb-select">
+          <option value="50">50 req/s</option>
+          <option value="150" selected>150 req/s</option>
+          <option value="300">300 req/s</option>
+        </select>
+      </div>
+      <div class="cb-control-item">
+        <label class="cb-label">Proxy:</label>
+        <select id="cbProxy" class="cb-select">
+          <option value="none" selected>Direct (No Proxy)</option>
+          <option value="burp">Burp (127.0.0.1:8080)</option>
+          <option value="tor">Tor (socks5://127.0.0.1:9050)</option>
+        </select>
+      </div>
+      <div class="cb-control-item">
+        <label class="cb-label">Nuclei Severity:</label>
+        <select id="cbNucleiSev" class="cb-select">
+          <option value="critical,high" selected>Critical &amp; High</option>
+          <option value="critical,high,medium">Critical, High &amp; Medium</option>
+          <option value="all">All Severities</option>
+        </select>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
+      <button type="button" class="pl-add-btn" onclick="downloadCustomScript('bash')">📦 Quick Bash (.sh)</button>
+      <button type="button" class="pl-add-btn" onclick="downloadCustomScript('powershell')">🖥️ Quick PowerShell (.ps1)</button>
+      <button type="button" class="pl-add-btn" onclick="copyCustomScript()">📋 Copy Quick Script</button>
+    </div>
     <div id="pipePhaseChecks" class="pipe-checks"></div>
     <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;">
       <button class="pl-save-btn" id="pipeGen" type="button">⚡ Generate Script</button>
@@ -5824,34 +5602,7 @@ python3 jwt_tool.py TOKEN -C -d /usr/share/wordlists/rockyou.txt  # crack weak s
 <div id="toTop">↑</div>
 
 <script>
-// ---- background: ergonomic eye-comfort mode ----
-// The original build had a flickering full-screen "matrix rain" canvas
-// animating ~22x/second. Continuous full-viewport flicker is a well-known
-// engineered to eliminate optical fatigue, rendering the canvas statically with zero flicker
-// as a faint static texture and NEVER animates it — no setInterval, no
-// per-frame redraw, no motion at all behind the content.
-const c = document.getElementById('matrix');
-const ctx = c.getContext('2d');
-function resize(){c.width=window.innerWidth; c.height=window.innerHeight; drawStatic();}
-const chars = "01アイウエオカキクケコサシスセソABCDEFGHIJKLMNOPQRSTUVWXYZ$#@!%&";
-const fontSize = 14;
-function drawStatic(){
-  ctx.clearRect(0,0,c.width,c.height);
-  ctx.fillStyle = "rgba(239, 68, 68, 0.5)";
-  ctx.font = fontSize+"px monospace";
-  const columns = Math.floor(c.width/fontSize);
-  const rows = Math.floor(c.height/fontSize);
-  // Seeded, sparse, motionless placement — a texture, not an animation.
-  let seed = 42;
-  const rand = () => { seed = (seed*1103515245+12345) & 0x7fffffff; return (seed % 1000)/1000; };
-  for(let i=0;i<columns;i++){
-    if(rand() > 0.90){
-      const y = Math.floor(rand()*rows)*fontSize;
-      ctx.fillText(chars[Math.floor(rand()*chars.length)], i*fontSize, y);
-    }
-  }
-}
-resize(); window.addEventListener('resize', resize);
+// Matrix background disabled for clean UI
 
 // ---- progress bar ----
 const bar = document.getElementById('progressBar');
@@ -5910,24 +5661,8 @@ document.querySelectorAll('.step').forEach((step, idx)=>{
 });
 updateProgressTxt();
 
-// ---- filter steps ----
+// ---- filter steps (handled by filterByCategory) ----
 const filterInput = document.getElementById('filterInput');
-filterInput.addEventListener('input', ()=>{
-  const q = filterInput.value.trim().toLowerCase();
-  let visible = 0, total = 0;
-  document.querySelectorAll('.phase').forEach(phase=>{
-    let phaseHasMatch = false;
-    phase.querySelectorAll('.step').forEach(step=>{
-      total++;
-      const text = step.innerText.toLowerCase();
-      const match = !q || text.includes(q);
-      step.classList.toggle('hide-filtered', !match);
-      if(match){ phaseHasMatch = true; visible++; }
-    });
-    phase.classList.toggle('hide-filtered', !phaseHasMatch && q.length>0);
-  });
-  document.getElementById('filterCount').textContent = q ? `${visible}/${total} steps match` : '';
-});
 
 
 
@@ -6196,38 +5931,15 @@ document.querySelectorAll('pre code').forEach(code=>{
 });
 
 function blockHasPlaceholder(html){
-  return PLACEHOLDERS.some(ph => html.indexOf(ph) !== -1);
+  return PLACEHOLDERS.some(ph => html.indexOf(ph) !== -1) || /\$TARGET|\$\{TARGET\}/.test(html);
 }
 function substitute(html, domain){
   let out = html;
+  out = out.replace(/\$\{TARGET\}/g, domain).replace(/\$TARGET/g, domain);
   PLACEHOLDERS.forEach(ph=>{ out = out.split(ph).join(domain); });
   return out;
 }
-
-// How many domains get fully duplicated inline into each small command
-// snippet scattered through the phases. Past this, the page would have to
-// clone hundreds of code blocks N times each — slow and mostly unreadable
-// anyway. The capped note points at the Pipeline Script Generator, which
-// loops over every loaded domain in one bash script regardless of count.
-const INLINE_EXPAND_CAP = Infinity; // Unlimited domains supported across all command blocks
-
-
-// ── ReconForge v4 Eye Comfort Mode & Tool-First Execution ──
-function toggleEyeComfort(){
-  const isShield = document.body.classList.toggle('eye-comfort');
-  localStorage.setItem('reconforge_eye_comfort', isShield ? '1' : '0');
-  const btn = document.getElementById('tbComfortBtn');
-  if(btn) btn.textContent = isShield ? '🛡️ Eye Comfort: ON' : '🛡️ Eye Comfort: OFF';
-}
-
-function initEyeComfort(){
-  if(localStorage.getItem('reconforge_eye_comfort') === '1'){
-    document.body.classList.add('eye-comfort');
-    const btn = document.getElementById('tbComfortBtn');
-    if(btn) btn.textContent = '🛡️ Eye Comfort: ON';
-  }
-}
-document.addEventListener('DOMContentLoaded', initEyeComfort);
+const INLINE_EXPAND_CAP = Infinity;
 
 function injectDomainIntoOutput(cmd, domain) {
   return cmd.replace(/((?:^|\s)(?:-o|-u|-oT|-oJ)\s+|>\s*|\|\s*tee\s+)\s*([^\s;\|&>]+)/g, function(match, prefix, fname) {
@@ -6338,16 +6050,29 @@ function applyDomainEverywhere(domains){
   const activeChip = document.querySelector('.mega-cat-chip.active');
   if(activeChip && typeof MEGA_DATA !== 'undefined'){ activeChip.click(); }
 
-  // ── Sync to Top Bar and Universal Dork Search Console ──
+  // ── Sync to Top Bar, Dock Quick Input, and Universal Dork Search Console ──
   const primaryDomain = domains[0];
   const mini = document.getElementById('miniDomainInput');
   if(mini) mini.value = primaryDomain;
+  const qdi = document.getElementById('quickDomainInput');
+  if(qdi && document.activeElement !== qdi) qdi.value = primaryDomain;
   const targetLabel = document.getElementById('gsearchTargetLabel');
   if(targetLabel) targetLabel.textContent = primaryDomain;
   if(typeof window.runGlobalDorkSearch === 'function'){
     window.runGlobalDorkSearch();
   }
 }
+
+window.setQuickTargetDomain = function(rawVal){
+  const parsed = parseDomainList(rawVal || '');
+  if(!parsed.length) return false;
+  DOMAINS = parsed.slice();
+  applyDomainEverywhere(DOMAINS);
+  if(typeof showHudToast === 'function'){
+    showHudToast('TARGET SCOPE APPLIED', 'Injected into all 30 phases & commands', DOMAINS.join(', '));
+  }
+  return true;
+};
 
 function resetAllCommandBlocks(){
   document.querySelectorAll('pre code').forEach(code=>{
@@ -6357,6 +6082,8 @@ function resetAllCommandBlocks(){
   renderDomainChips();
   const mini = document.getElementById('miniDomainInput');
   if(mini) mini.value = '';
+  const qdi = document.getElementById('quickDomainInput');
+  if(qdi) qdi.value = '';
   const targetLabel = document.getElementById('gsearchTargetLabel');
   if(targetLabel) targetLabel.textContent = 'target.com';
   if(typeof renderDorkboxes === 'function') renderDorkboxes();
@@ -6373,7 +6100,6 @@ function runForDomain(){
     setTimeout(()=>{ domainInput.style.borderColor = ''; }, 700);
     return;
   }
-  // merge newly-parsed domains into the running list (dedup)
   parsed.forEach(d=>{ if(!DOMAINS.includes(d)) DOMAINS.push(d); });
   domainInput.value = '';
   applyDomainEverywhere(DOMAINS);
@@ -6381,8 +6107,33 @@ function runForDomain(){
 
 document.getElementById('domainApplyBtn').addEventListener('click', runForDomain);
 domainInput.addEventListener('keydown', e=>{
-  if(e.key === 'Enter' && (e.ctrlKey || e.metaKey)) runForDomain();
+  if(e.key === 'Enter' && (e.ctrlKey || e.metaKey || !domainInput.value.includes('\n'))){
+    e.preventDefault();
+    runForDomain();
+  }
 });
+
+(function(){
+  const qdi = document.getElementById('quickDomainInput');
+  if(!qdi) return;
+  let qdiTimer = null;
+  const applyQdi = ()=>{
+    const val = qdi.value.trim();
+    if(!val) return;
+    window.setQuickTargetDomain(val);
+  };
+  qdi.addEventListener('input', ()=>{
+    clearTimeout(qdiTimer);
+    qdiTimer = setTimeout(applyQdi, 350);
+  });
+  qdi.addEventListener('keydown', e=>{
+    if(e.key === 'Enter'){
+      e.preventDefault();
+      clearTimeout(qdiTimer);
+      applyQdi();
+    }
+  });
+})();
 
 // ---- universal scope-file import (any platform, any text-ish format) ----
 // parseDomainList's regex pulls valid domains out of raw text regardless of
@@ -6520,246 +6271,6 @@ function dorkKey(txt){
 // ── Escape HTML ──────────────────────────────────────────────
 // escHtml defined above
 
-// ── Live check via CORS proxy → Bing ────────────────────────
-async function checkDork(query){
-  // Replace target.com with the primary (first) loaded domain, if any.
-  // Live dork-checking is run against one representative target — checking
-  // every dork against every domain would blow through rate limits fast.
-  const domain = (typeof DOMAINS !== 'undefined' && DOMAINS.length) ? DOMAINS[0] : null;
-  const q = domain ? query.replace(/target\.com/gi, domain) : query;
-
-  // Skip meaningless checks (no real domain set)
-  if(!domain || q.includes('target.com')) return null;
-
-  const bingUrl = 'https://www.bing.com/search?q=' + encodeURIComponent(q) + '&cc=US&setlang=en&count=1';
-
-  const PROXIES = [
-    'https://corsproxy.io/?' + encodeURIComponent(bingUrl),
-    'https://api.allorigins.win/raw?url=' + encodeURIComponent(bingUrl),
-  ];
-
-  for(const proxy of PROXIES){
-    try{
-      const ctrl = new AbortController();
-      const timer = setTimeout(()=>ctrl.abort(), CHECK_TIMEOUT);
-      const resp  = await fetch(proxy, {signal: ctrl.signal});
-      clearTimeout(timer);
-      if(!resp.ok) continue;
-      const text = await resp.text();
-      if(text.length < 2000) continue; // too short = error/captcha page
-
-      // ── Bing "NO RESULTS" signals ──
-      if(text.includes('There are no results for') ||
-         text.includes('No results found for')     ||
-         (text.includes('b_no_results') && !text.includes('class="b_algo"'))){
-        return 'miss';
-      }
-      // ── Bing "HAS RESULTS" signals ──
-      if(text.includes('class="b_algo"')   ||
-         text.includes('<li class="b_')    ||
-         text.includes('b_attribution')    ||
-         (text.includes('b_results') && text.length > 15000)){
-        return 'hit';
-      }
-      // ── CAPTCHA / bot-block ──
-      if(text.includes('captcha') || text.includes('are you a human') ||
-         text.includes('blocked') || text.includes('verify you')) continue;
-
-    }catch(e){ continue; }
-  }
-  return null; // proxies failed / uncertain
-}
-
-// ── Update a dot visually ────────────────────────────────────
-function setDot(dot, status){
-  dot.classList.remove('hit','miss','uncertain','checking');
-  if(status) dot.classList.add(status);
-  dot.title = status==='hit'  ? '✦ Results found on Bing for this dork'
-            : status==='miss' ? '🔴 No results — this dork returns nothing for this target'
-            : '⚪ Uncertain — proxy unreachable or target domain not set';
-}
-
-// ── Progress badge ───────────────────────────────────────────
-function upsertProgressBadge(){
-  let b = document.getElementById('dorkProgressBadge');
-  if(!b){
-    b = document.createElement('div');
-    b.id = 'dorkProgressBadge';
-    b.style.cssText =
-      'position:fixed;bottom:18px;right:18px;background:#0a0a0a;border:1px solid #ef4444;'+
-      'color:#ef4444;font-family:monospace;font-size:11px;padding:8px 14px;border-radius:6px;'+
-      'z-index:9999;display:flex;align-items:center;gap:8px;box-shadow:0 0 12px rgba(239, 68, 68, 0.2);';
-    b.innerHTML =
-      '<span style="width:9px;height:9px;border:2px solid #ef4444;border-top-color:transparent;'+
-      'border-radius:50%;display:inline-block;animation:dotspin .7s linear infinite;"></span>'+
-      '<span id="dorkProgressText">Starting live dork check...</span>'+
-      '<button onclick="stopLiveCheck()" style="background:transparent;border:none;color:#ff4444;'+
-      'cursor:pointer;font-size:13px;padding:0 2px;margin-left:4px;" title="Stop checking">✕</button>';
-    document.body.appendChild(b);
-  }
-  return b;
-}
-function updateProgress(){
-  const el = document.getElementById('dorkProgressText');
-  if(el) el.textContent = '🔍 Live check: '+checksDone+'/'+checksTotal+' dorks...';
-}
-function removeProgressBadge(){
-  const b = document.getElementById('dorkProgressBadge');
-  if(b){
-    b.innerHTML = '<span style="color:#ef4444;">✅ Done — '+checksTotal+' dorks checked</span>';
-    setTimeout(()=>{ if(b.parentNode) b.parentNode.removeChild(b); }, 3000);
-  }
-}
-
-// ── Stop live check ──────────────────────────────────────────
-window.stopLiveCheck = function(){
-  if(checkTimer){ clearTimeout(checkTimer); checkTimer=null; }
-  checksRunning = false;
-  checkQueue = [];
-  removeProgressBadge();
-};
-
-// ── Process queue one-by-one (rate limited) ──────────────────
-async function processNext(){
-  if(!checksRunning || checkQueue.length===0){
-    checksRunning = false;
-    removeProgressBadge();
-    updateDorkStats();
-    return;
-  }
-  const item = checkQueue.shift();
-  if(!item){ checkTimer = setTimeout(processNext, CHECK_RATE_MS); return; }
-
-  const { key, rawText, dot } = item;
-  const store = loadStore();
-
-  // Already cached? Apply immediately, skip network
-  if(store[key]){
-    setDot(dot, store[key]);
-    checksDone++;
-    updateProgress();
-    updateDorkStats();
-    checkTimer = setTimeout(processNext, 50);
-    return;
-  }
-
-  // Show spinner
-  setDot(dot, 'checking');
-
-  const result = await checkDork(rawText);
-  checksDone++;
-  updateProgress();
-
-  if(result){
-    store[key] = result;
-    saveStore(store);
-    setDot(dot, result);
-  } else {
-    setDot(dot, 'uncertain');
-  }
-  updateDorkStats();
-  checkTimer = setTimeout(processNext, CHECK_RATE_MS);
-}
-
-// ── Collect all dork rows and start queue ─────────────────────
-function startLiveCheck(){
-  if(checksRunning){ stopLiveCheck(); return; }
-
-  // Auto-apply scope if typed in textarea but not yet applied
-  if((typeof DOMAINS === 'undefined' || !DOMAINS.length) && document.getElementById('domainInput') && document.getElementById('domainInput').value.trim()){
-    if(typeof runForDomain === 'function') runForDomain();
-  }
-
-  // Grab primary domain
-  const domain = (typeof DOMAINS !== 'undefined' && DOMAINS.length) ? DOMAINS[0] : (document.getElementById('miniDomainInput') && document.getElementById('miniDomainInput').value.trim() ? document.getElementById('miniDomainInput').value.trim() : null);
-  if(!domain){
-    alert('Please enter at least one target domain first in the Target Ingestion Engine, then click Apply.');
-    return;
-  }
-
-  const store = loadStore();
-  const rows = [...document.querySelectorAll('.dork-row[data-dkey]')];
-
-  checkQueue = rows.map(row=>{
-    const key     = row.dataset.dkey;
-    const rawText = row.dataset.dtext || '';
-    const dot     = row.querySelector('.dork-dot');
-    if(!rawText || !dot) return null;
-    return { key, rawText, dot };
-  }).filter(Boolean);
-
-  checksTotal   = checkQueue.length;
-  checksDone    = 0;
-  checksRunning = true;
-
-  upsertProgressBadge();
-  updateProgress();
-  processNext();
-}
-
-// ── Inject "Start Live Check" button near domain input ────────
-function injectStartButton(){
-  // Find the Apply / domain area
-  const applyBtn = [...document.querySelectorAll('button')].find(b=>
-    /apply|set domain|inject/i.test(b.textContent)
-  );
-  if(!applyBtn || document.getElementById('liveCheckBtn')) return;
-
-  const btn = document.createElement('button');
-  btn.id = 'liveCheckBtn';
-  btn.type = 'button';
-  btn.textContent = '⚡ Live Check Dorks';
-  btn.title = 'Auto-check every dork against your target via Bing — dots turn green/red before you search';
-  btn.style.cssText =
-    'background:transparent;border:1px solid #ef4444;color:#ef4444;'+
-    'font-family:monospace;font-size:12px;padding:7px 14px;border-radius:4px;'+
-    'cursor:pointer;margin-left:8px;letter-spacing:.5px;transition:.2s;';
-  btn.onmouseenter = ()=>{ btn.style.background='#ef4444'; btn.style.color='#000'; };
-  btn.onmouseleave = ()=>{ btn.style.background='transparent'; btn.style.color='#ef4444'; };
-  btn.addEventListener('click', startLiveCheck);
-
-  applyBtn.parentNode.insertBefore(btn, applyBtn.nextSibling);
-}
-
-// ── Auto-kick when domain is applied (hook applyDomainEverywhere) ────────────
-const _origApply = typeof applyDomainEverywhere==='function' ? applyDomainEverywhere : null;
-window._liveCheckHooked = false;
-function hookApply(){
-  if(window._liveCheckHooked) return;
-  const origRef = window.applyDomainEverywhere;
-  if(!origRef) return;
-  window.applyDomainEverywhere = function(domain){
-    origRef(domain);
-    // Only restart live check if user had explicitly enabled/started it
-    if(typeof checksRunning !== 'undefined' && checksRunning){
-      setTimeout(()=>{ startLiveCheck(); }, 500);
-    }
-  };
-  window._liveCheckHooked = true;
-}
-
-// ── Click on dot → manual override (cycle) ───────────────────
-document.addEventListener('click', e=>{
-  const dot = e.target.closest('.dork-dot');
-  if(dot && !dot.classList.contains('checking')){
-    e.stopPropagation();
-    const row = dot.closest('.dork-row'); if(!row) return;
-    const key = row.dataset.dkey;
-    const store = loadStore();
-    const cur = store[key] || (dot.classList.contains('hit')?'hit':dot.classList.contains('miss')?'miss':'uncertain');
-    const nxt = {hit:'miss', miss:'uncertain', uncertain:'hit'}[cur]||'hit';
-    if(nxt==='uncertain') delete store[key]; else store[key]=nxt;
-    saveStore(store);
-    setDot(dot, nxt==='uncertain' ? null : nxt);
-    updateDorkStats();
-  }
-  const sbtn = e.target.closest('.dork-search-btn');
-  if(sbtn){
-    e.stopPropagation();
-    window.open('https://www.google.com/search?q='+encodeURIComponent(sbtn.dataset.q),'_blank','noopener');
-  }
-});
-
 // ── Build dork rows ───────────────────────────────────────────
 function buildDorkRowsLive(rawHtml){
   const store = loadStore();
@@ -6875,7 +6386,7 @@ window.renderMegaResults = renderMegaResultsWithDots;
 renderDorkboxes();
 injectDorkLegend();
 updateDorkStats();
-setTimeout(()=>{ injectStartButton(); hookApply(); }, 600);
+
 
 
 // ── TOOL CHIP → JUMP TO FIRST USAGE ──────────────────────────────────────────
@@ -7883,7 +7394,7 @@ function buildFullHtmlReport(){
 
 <div class="grid-stats">
   <div class="stat-card"><div class="num">${domains.length}</div><div class="lbl">Scope Targets</div></div>
-  <div class="stat-card"><div class="num">33</div><div class="lbl">Recon Modules</div></div>
+  <div class="stat-card"><div class="num">30</div><div class="lbl">Recon Phases</div></div>
   <div class="stat-card"><div class="num">${stepsDone}/${stepBoxes.length}</div><div class="lbl">Steps Complete (${stepBoxes.length ? Math.round(stepsDone/stepBoxes.length*100) : 0}%)</div></div>
   <div class="stat-card"><div class="num">${findings.length}</div><div class="lbl">Findings Logged</div></div>
 </div>
@@ -8267,7 +7778,8 @@ function initToolbarButtons(){
     'tbEngBtn': 'engPanel',
     'tbReportBtn': 'reportPanel',
     'tbPipeBtn': 'pipePanel',
-    'tbTgBtn': 'tgPanel'
+    'tbTgBtn': 'tgPanel',
+    'tbAutoVaptBtn': 'autoVaptPanel'
   };
 
   function closeAllPanels(){
@@ -9511,67 +9023,7 @@ window.downloadDorkWordlist = function(filename){
 // RECONFORGE RED TEAM C2 ENGINE: AUDIO, PALETTE, DEFCON & HUD TOASTS
 // ══════════════════════════════════════════════════════════════════════════════
 
-// 1. Native Web Audio API Synthesizer (0 dependencies, 100% offline)
-var audioCtx = null;
-var sfxEnabled = (localStorage.getItem('rf_sfx_v1') !== 'off');
-
-function initAudio(){
-  if(!audioCtx && (window.AudioContext || window.webkitAudioContext)){
-    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-  }
-}
-
-function playSfx(type){
-  if(!sfxEnabled) return;
-  try {
-    initAudio();
-    if(!audioCtx) return;
-    if(audioCtx.state === 'suspended') audioCtx.resume();
-
-    var osc = audioCtx.createOscillator();
-    var gain = audioCtx.createGain();
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-    var now = audioCtx.currentTime;
-
-    if(type === 'click'){
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(1200, now);
-      osc.frequency.exponentialRampToValueAtTime(700, now + 0.035);
-      gain.gain.setValueAtTime(0.08, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
-      osc.start(now);
-      osc.stop(now + 0.035);
-    } else if(type === 'copy'){
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(880, now);
-      osc.frequency.exponentialRampToValueAtTime(1760, now + 0.08);
-      gain.gain.setValueAtTime(0.12, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
-      osc.start(now);
-      osc.stop(now + 0.08);
-    } else if(type === 'defcon'){
-      osc.type = 'sawtooth';
-      osc.frequency.setValueAtTime(440, now);
-      osc.frequency.linearRampToValueAtTime(660, now + 0.09);
-      gain.gain.setValueAtTime(0.08, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
-      osc.start(now);
-      osc.stop(now + 0.09);
-    }
-  } catch(e){}
-}
-
-function toggleSfx(){
-  sfxEnabled = !sfxEnabled;
-  localStorage.setItem('rf_sfx_v1', sfxEnabled ? 'on' : 'off');
-  var btn = document.getElementById('tbSfxBtn');
-  if(btn){
-    btn.innerHTML = '<span id="sfxIcon">' + (sfxEnabled ? '🔊' : '🔇') + '</span> ' + (sfxEnabled ? 'SFX: ON' : 'SFX: OFF');
-  }
-  if(sfxEnabled) playSfx('click');
-}
-
+function playSfx(){}
 // 2. Tactical HUD Toast
 var toastTimer = null;
 function showHudToast(title, msg, code){
@@ -9603,51 +9055,7 @@ document.addEventListener('click', function(e){
   }
 });
 
-// 3. DEFCON Posture Switcher
-var defconLevels = [
-  { level: 1, text: 'DEFCON 1: KINETIC', desc: 'Aggressive scanning, active probing & kinetic exploitation', color: '#ff3344' },
-  { level: 2, text: 'DEFCON 2: TARGETED', desc: 'Targeted port discovery, authenticated crawls & param mining', color: '#f59e0b' },
-  { level: 3, text: 'DEFCON 3: STEALTH', desc: 'Passive OSINT, Certificate Logs & Google Dorks only', color: '#10b981' }
-];
-var curDefconIdx = 0;
-
-function toggleDefcon(){
-  curDefconIdx = (curDefconIdx + 1) % defconLevels.length;
-  var d = defconLevels[curDefconIdx];
-  var txt = document.getElementById('defconText');
-  var btn = document.getElementById('tbDefconBtn');
-  if(txt && btn){
-    txt.textContent = d.text;
-    btn.style.borderColor = d.color;
-    btn.style.color = d.color;
-    btn.querySelector('.defcon-dot').style.background = d.color;
-    btn.querySelector('.defcon-dot').style.boxShadow = '0 0 8px ' + d.color;
-  }
-  
-  // Real Operational Posture Link: Adjust CLI Pipeline Generator parameters
-  const tEl = document.getElementById('cbThreads');
-  const rlEl = document.getElementById('cbRateLimit');
-  const sEl = document.getElementById('cbNucleiSev');
-  if(curDefconIdx === 0){ // DEFCON 1: KINETIC
-    if(tEl) tEl.value = '100';
-    if(rlEl) rlEl.value = '300';
-    if(sEl) sEl.value = 'critical,high,medium';
-  } else if(curDefconIdx === 1){ // DEFCON 2: TARGETED
-    if(tEl) tEl.value = '50';
-    if(rlEl) rlEl.value = '150';
-    if(sEl) sEl.value = 'critical,high';
-  } else if(curDefconIdx === 2){ // DEFCON 3: STEALTH
-    if(tEl) tEl.value = '25';
-    if(rlEl) rlEl.value = '50';
-    if(sEl) sEl.value = 'critical,high';
-  }
-  if(typeof initPipelineGenerator === 'function') initPipelineGenerator();
-
-  playSfx('defcon');
-  showHudToast('OPERATIONAL POSTURE SHIFT', d.text, d.desc);
-}
-
-// 4. Cyber Attack Kill Chain Jump Helper
+// 4. Phase Jump Helper
 function jumpToPhase(phaseId){
   playSfx('click');
   var el = document.getElementById(phaseId);
@@ -9853,10 +9261,9 @@ function toggleAllSteps(openState){
   document.querySelectorAll('.step').forEach(step=>{
     step.classList.toggle('open', openState);
   });
-  if(typeof playTacticalSound === 'function') playTacticalSound('click');
   const countBadge = document.getElementById('filterCount');
   if(countBadge && !document.getElementById('filterInput').value.trim()){
-    countBadge.textContent = openState ? 'All 130 Steps Expanded' : 'All 130 Steps Collapsed';
+    const tot = document.querySelectorAll('.step').length; countBadge.textContent = openState ? `All ${tot} Steps Expanded` : `All ${tot} Steps Collapsed`;
   }
 }
 
@@ -9898,7 +9305,14 @@ function filterByCategory(cat){
   if(countBadge){
     countBadge.textContent = `${visibleSteps} / ${totalSteps} Steps Active`;
   }
-  if(typeof playTacticalSound === 'function') playTacticalSound('click');
+  if(visibleSteps === 0 && q && /^(?:https?:\/\/)?(?:\*\.)?[a-z0-9-]+(?:\.[a-z0-9-]+)+(?:\/.*)?$/i.test(q)){
+    if(typeof window.setQuickTargetDomain === 'function' && window.setQuickTargetDomain(q)){
+      if(filterInput) filterInput.value = '';
+      const clr = document.getElementById('filterClearBtn');
+      if(clr) clr.style.display = 'none';
+      filterByCategory(cat);
+    }
+  }
 }
 
 // Master Recon Execution Chain Generation & Clipboard Copy
@@ -9946,8 +9360,7 @@ echo "[+] Recon execution completed. Artifacts stored in $OUTDIR"
     if(typeof showTacticalToast === 'function'){
       showTacticalToast('RECON CHAIN COPIED', `Master execution bash pipeline for ${target} copied to clipboard!`, 'bash recon_' + target + '.sh');
     }
-    if(typeof playTacticalSound === 'function') playTacticalSound('chime');
-  });
+    });
 }
 
 // Top 10 High-Yield P1/P2 Quick-Win Dorks Definitions
@@ -10071,7 +9484,6 @@ function copyT10Dork(btn, idx){
     if(typeof showTacticalToast === 'function'){
       showTacticalToast('DORK COPIED', 'Targeted instant-win dork copied to clipboard!', query);
     }
-    if(typeof playTacticalSound === 'function') playTacticalSound('click');
     setTimeout(()=>{ btn.textContent = oldText; }, 1500);
   });
 }
@@ -10092,8 +9504,7 @@ function navigatePhase(dir){
   if(nextIdx >= phases.length) nextIdx = phases.length - 1;
 
   phases[nextIdx].scrollIntoView({ behavior: 'smooth', block: 'start' });
-  if(typeof playTacticalSound === 'function') playTacticalSound('click');
-}
+  }
 
 // Setup Compass Active Phase Tracker
 function initCompassTracker(){
@@ -10122,16 +9533,8 @@ function initCompassTracker(){
 // AUTOMATED VAPT & CONTINUOUS SECURITY AUDIT CONTROLLER
 // ==========================================================================
 function jumpToAutoVapt(){
-  const el = document.getElementById('autoTestingCommandCenter');
-  if(el){
-    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    el.style.boxShadow = '0 0 40px rgba(239, 68, 68, 0.6)';
-    setTimeout(() => {
-      el.style.boxShadow = '0 0 30px rgba(239, 68, 68, 0.12), inset 0 0 20px rgba(0, 0, 0, 0.5)';
-    }, 1500);
-    if(typeof playTacticalSound === 'function') playTacticalSound('chime');
-    if(typeof showTacticalToast === 'function') showTacticalToast('AUTO VAPT ENGAGED', 'Switched to Automated VAPT & Continuous Security Audit Command Deck');
-  }
+  const btn = document.getElementById('tbAutoVaptBtn');
+  if(btn) btn.click();
 }
 
 function getAutoTarget(){
@@ -10190,8 +9593,7 @@ function copyAutoFwCmd(fwId){
   if(el){
     navigator.clipboard.writeText(el.textContent.trim()).then(()=>{
       if(typeof showTacticalToast === 'function') showTacticalToast('COMMAND COPIED', `Autonomous Framework ${fwId.toUpperCase()} copied to clipboard.`);
-      if(typeof playTacticalSound === 'function') playTacticalSound('click');
-    });
+      });
   }
 }
 
@@ -10325,15 +9727,13 @@ function downloadAutoVaptScript(type){
   URL.revokeObjectURL(url);
 
   if(typeof showTacticalToast === 'function') showTacticalToast('SCRIPT COMPILED', `Downloaded ${filename}`);
-  if(typeof playTacticalSound === 'function') playTacticalSound('chime');
-}
+  }
 
 function copyAutoVaptScript(){
   const script = buildAutoVaptBashScript();
   navigator.clipboard.writeText(script).then(()=>{
     if(typeof showTacticalToast === 'function') showTacticalToast('SCRIPT COPIED', '2026 Master Autonomous Bash Pipeline copied to clipboard!');
-    if(typeof playTacticalSound === 'function') playTacticalSound('click');
-  });
+    });
 }
 
 document.addEventListener('DOMContentLoaded', ()=>{
@@ -10453,8 +9853,7 @@ function switchOperationalMode(modeKey){
   if(typeof showTacticalToast === 'function'){
     showTacticalToast('PLAYBOOK ENGAGED', `Activated operational profile: ${activeProfile.name}`, activeProfile.desc);
   }
-  if(typeof playTacticalSound === 'function') playTacticalSound('chime');
-}
+  }
 
 // 2. Custom CLI Pipeline Generator & Downloader
 function getPipelineConfig(){
@@ -10568,8 +9967,7 @@ function downloadCustomScript(type){
   if(typeof showTacticalToast === 'function'){
     showTacticalToast('SCRIPT COMPILED', `Generated and downloaded ${filename}`, `${cfg.threads} threads | ${cfg.rateLimit} req/s`);
   }
-  if(typeof playTacticalSound === 'function') playTacticalSound('click');
-}
+  }
 
 function copyCustomScript(){
   const content = buildCustomBashScript();
@@ -10577,8 +9975,7 @@ function copyCustomScript(){
     if(typeof showTacticalToast === 'function'){
       showTacticalToast('SCRIPT COPIED', 'Custom compiled bash pipeline copied to clipboard!', 'Ready to paste in Kali');
     }
-    if(typeof playTacticalSound === 'function') playTacticalSound('click');
-  });
+    });
 }
 
 // 3. Subdomain Takeover Fingerprint Matrix
@@ -10632,8 +10029,7 @@ function copyTakeoverCmd(idx){
     if(typeof showTacticalToast === 'function'){
       showTacticalToast('TAKEOVER CMD COPIED', `Verification command for ${p.name} copied!`, cmd);
     }
-    if(typeof playTacticalSound === 'function') playTacticalSound('click');
-  });
+    });
 }
 
 // 4. WAF Bypass Header Simulator
@@ -10672,7 +10068,6 @@ function copySingleWafHeader(btn, idx){
     const old = btn.textContent;
     btn.textContent = '✓';
     if(typeof showTacticalToast === 'function') showTacticalToast('HEADER COPIED', h, '');
-    if(typeof playTacticalSound === 'function') playTacticalSound('click');
     setTimeout(()=>btn.textContent=old, 1200);
   });
 }
@@ -10688,8 +10083,7 @@ function copyAllWafHeaders(){
     if(typeof showTacticalToast === 'function'){
       showTacticalToast('WAF BYPASS CURL COPIED', 'Curl command with 14 IP-spoofing headers copied!', curlCmd.substring(0, 80) + '...');
     }
-    if(typeof playTacticalSound === 'function') playTacticalSound('click');
-  });
+    });
 }
 
 // 5. Adversarial AI / LLM Red Team Matrix
@@ -10741,8 +10135,7 @@ function copyAiPayload(idx){
     if(typeof showTacticalToast === 'function'){
       showTacticalToast('AI EXPLOIT COPIED', p.title, p.payload);
     }
-    if(typeof playTacticalSound === 'function') playTacticalSound('click');
-  });
+    });
 }
 
 // 6. Keyboard Shortcuts Modal
@@ -10750,8 +10143,7 @@ function toggleShortcutsModal(openState){
   const modal = document.getElementById('c2ShortcutsModal');
   if(modal){
     modal.style.display = openState ? 'flex' : 'none';
-    if(openState && typeof playTacticalSound === 'function') playTacticalSound('chime');
-  }
+    }
 }
 
 // Hook All New Modules on DOMContentLoaded
@@ -10783,21 +10175,6 @@ document.addEventListener('DOMContentLoaded', ()=>{
 });
 
 </script>
-
-<!-- FLOATING TACTICAL COMPASS HUD -->
-<div class="c2-compass-hud" id="c2CompassHud" title="Tactical Compass Navigation">
-  <div class="compass-label" id="compassActivePhase">
-    <span class="compass-pulse"></span>
-    <span id="compassPhaseText">PHASE 01 / 30</span>
-  </div>
-  <div class="compass-nav-btns">
-    <button type="button" class="compass-btn" id="compassPrevBtn" onclick="navigatePhase(-1)" title="Previous Phase (K)">▲</button>
-    <button type="button" class="compass-btn" id="compassNextBtn" onclick="navigatePhase(1)" title="Next Phase (J)">▼</button>
-    <button type="button" class="compass-btn" id="compassTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'});playTacticalSound('click');" title="Scroll to Top">🔝</button>
-    <button type="button" class="compass-btn compass-btn-palette" id="compassPaletteBtn" onclick="openCommandPalette();playTacticalSound('chime');" title="C2 Command Dispatch (Ctrl+K)">⌘K</button>
-  </div>
-</div>
-
 
 <!-- KEYBOARD SHORTCUTS CHEAT SHEET MODAL -->
 <div class="c2-modal-overlay" id="c2ShortcutsModal">
@@ -10831,10 +10208,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
         <span>Apply Scope Domain to All 30 Phases</span>
         <div class="shortcut-keys"><span class="shortcut-kbd">Ctrl</span><span class="shortcut-kbd">Enter</span></div>
       </div>
-      <div class="shortcut-row">
-        <span>Toggle Tactical SFX Sound Engine</span>
-        <div class="shortcut-keys"><span class="shortcut-kbd">S</span></div>
-      </div>
+      
       <div class="shortcut-row">
         <span>Open / Close Keyboard Shortcuts Cheat Sheet</span>
         <div class="shortcut-keys"><span class="shortcut-kbd">?</span></div>

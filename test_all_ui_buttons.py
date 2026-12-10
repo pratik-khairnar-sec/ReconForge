@@ -51,7 +51,8 @@ def run_all_buttons_test():
             ("tbEngBtn", "engPanel", "Engagement Manager Panel"),
             ("tbReportBtn", "reportPanel", "Report Generator Panel"),
             ("tbPipeBtn", "pipePanel", "Pipeline Script Generator Panel"),
-            ("tbTgBtn", "tgPanel", "Telegram / All-Methodology Panel")
+            ("tbTgBtn", "tgPanel", "Telegram / All-Methodology Panel"),
+            ("tbAutoVaptBtn", "autoVaptPanel", "Automated VAPT Panel")
         ]
 
         for btn_id, panel_id, name in panels:
@@ -71,17 +72,6 @@ def run_all_buttons_test():
             time.sleep(0.3)
             assert panel.value_of_css_property("display") == "none", f"{name} failed to close on ✕ click!"
             print(f"  ✓ {name}: Closes cleanly on ✕.")
-
-        # Test Eye Comfort Toggle
-        comfort_btn = driver.find_element(By.ID, "tbComfortBtn")
-        driver.execute_script("arguments[0].click();", comfort_btn)
-        time.sleep(0.2)
-        print(f"  ✓ Comfort toggle clicked: '{comfort_btn.text}'")
-        assert "ON" in comfort_btn.text, "Comfort button text should reflect ON"
-        driver.execute_script("arguments[0].click();", comfort_btn)
-        time.sleep(0.2)
-        assert "OFF" in comfort_btn.text, "Comfort button text should reflect OFF"
-        print(f"  ✓ Comfort toggle toggled back OFF.")
 
         # Test Theme Toggle
         theme_btn = driver.find_element(By.ID, "themeToggle")
@@ -255,15 +245,15 @@ def run_all_buttons_test():
         print(f"  ✓ Step accordions toggle open and closed cleanly.")
 
         # ==========================================
-        # 7. FAST PHASE NAVIGATOR BADGES (1 to 30)
+        # 7. TABLE OF CONTENTS PHASE LINKS (1 to 30)
         # ==========================================
-        print("\n--- [7] Testing Fast Phase Navigator Badges (30 Phases) ---")
-        badges = driver.find_elements(By.CSS_SELECTOR, ".badges .badge")
-        print(f"  Found {len(badges)} fast navigator badges.")
-        assert len(badges) == 30, f"Expected exactly 30 badges, found {len(badges)}"
-        for i, b in enumerate(badges, 1):
-            assert f"{i:02d}" in b.text or f"{i}" in b.text, f"Badge {i} text mismatch: {b.text}"
-        print("  ✓ All 30 navigation badges validated and aligned.")
+        print("\n--- [7] Testing Table of Contents Links (30 Phases) ---")
+        toc_links = driver.find_elements(By.CSS_SELECTOR, ".toc-grid a")
+        print(f"  Found {len(toc_links)} TOC links.")
+        assert len(toc_links) == 30, f"Expected exactly 30 TOC links, found {len(toc_links)}"
+        for i, link in enumerate(toc_links, 1):
+            assert f"{i:02d}" in link.text or f"{i}" in link.text, f"TOC link {i} text mismatch: {link.text}"
+        print("  ✓ All 30 Table of Contents links validated and aligned.")
 
         # Final console check
         check_console("End of All-Buttons Test")
