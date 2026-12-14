@@ -2998,49 +2998,28 @@ body.theme-light .clean-topbar { background: rgba(248, 250, 252, 0.95) !importan
   <div class="hud-corner hud-bl"></div>
   <div class="hud-corner hud-br"></div>
 
-  <div class="pm-header" style="margin-bottom:8px;">
-    <div class="pm-badge"><span class="pulse-dot"></span> PIPELINE ENGINE</div>
-    <div class="pm-title">UNIVERSAL ALL-IN-ONE RECON ORCHESTRATOR</div>
+  <div class="pm-header" style="margin-bottom:10px;">
+    <div class="pm-badge"><span class="pulse-dot"></span> ALL-IN-ONE RUNNER</div>
+    <div class="pm-title">UNIFIED MULTI-TOOL PIPELINE &amp; REPORT CONSOLIDATOR</div>
     <div class="pm-active-tag" id="uroSyncStatus">SYNCED: 0 TARGETS</div>
   </div>
-  <p class="phase-desc" style="margin:0 0 8px 0;">Paste or upload any program's in-scope list. Targets automatically synchronize across <b>all 30 ReconForge phases, dork engines, and command blocks</b>, and compile into a unified single-report pipeline (<code>All In One Recon Report.md</code>).</p>
 
-  <div class="uro-grid">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;">
     <div>
-      <label class="uro-lbl" for="uroInScope">In-Scope Assets (Domains, Wildcards, Paths, IPs)</label>
-      <textarea id="uroInScope" class="uro-textarea" rows="6" placeholder="# Paste scope file (comments ignored)&#10;example.com&#10;*.example.org&#10;app.example.net/api/*&#10;203.0.113.10"></textarea>
-      <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-        <button type="button" class="btn-terminal-secondary" onclick="document.getElementById('uroScopeFile').click()">Import Scope File</button>
-        <input type="file" id="uroScopeFile" accept=".txt,.csv,.lst,.md" style="display:none;" />
-        <button type="button" class="btn-terminal-secondary" onclick="uroPullFromMainScope()">Sync from Scope Engine</button>
-      </div>
+      <label class="uro-lbl" for="uroProgramName">Engagement Name</label>
+      <input type="text" id="uroProgramName" class="uro-input" value="Recon Engagement" />
     </div>
-
     <div>
-      <label class="uro-lbl" for="uroOutScope">Out-of-Scope Exclusions (Optional)</label>
-      <textarea id="uroOutScope" class="uro-textarea" rows="3" placeholder="# Domains or wildcard patterns to exclude&#10;*.outofscope.example.com"></textarea>
-
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;">
-        <div>
-          <label class="uro-lbl" for="uroProgramName">Engagement Name</label>
-          <input type="text" id="uroProgramName" class="uro-input" value="Recon Engagement" />
-        </div>
-        <div>
-          <label class="uro-lbl" for="uroHeader">Custom Header (Optional)</label>
-          <input type="text" id="uroHeader" class="uro-input" value="" placeholder="X-Bug-Bounty: researcher" />
-        </div>
-        <div>
-          <label class="uro-lbl" for="uroRateLimit">Rate Limit (req/s)</label>
-          <input type="number" id="uroRateLimit" class="uro-input" value="25" min="1" max="200" />
-        </div>
-        <div>
-          <label class="uro-lbl" for="uroOsSelect">Runner Format</label>
-          <select id="uroOsSelect" class="uro-select">
-            <option value="bash">Linux / macOS / WSL (Bash .sh)</option>
-            <option value="ps1">Windows PowerShell (.ps1)</option>
-          </select>
-        </div>
-      </div>
+      <label class="uro-lbl" for="uroHeader">Custom Header (Optional)</label>
+      <input type="text" id="uroHeader" class="uro-input" value="" placeholder="X-Bug-Bounty: handle" />
+    </div>
+    <div>
+      <label class="uro-lbl" for="uroOutScope">Out-of-Scope (Optional)</label>
+      <input type="text" id="uroOutScope" class="uro-input" value="" placeholder="*.outofscope.com, exclude.net" />
+    </div>
+    <div>
+      <label class="uro-lbl" for="uroRateLimit">Rate Limit (req/s)</label>
+      <input type="number" id="uroRateLimit" class="uro-input" value="25" min="1" max="200" />
     </div>
   </div>
 
@@ -3051,7 +3030,7 @@ body.theme-light .clean-topbar { background: rgba(248, 250, 252, 0.95) !importan
     <label><input type="checkbox" id="uroUseHttpx" checked /> httpx</label>
     <label><input type="checkbox" id="uroUseKatana" checked /> katana</label>
     <label><input type="checkbox" id="uroUseGau" checked /> gau</label>
-    <label><input type="checkbox" id="uroUseNuclei" checked /> nuclei (non-intrusive)</label>
+    <label><input type="checkbox" id="uroUseNuclei" checked /> nuclei (safe)</label>
     <div class="uro-badge-row" id="uroStatsBadge">
       <span class="uro-stat-pill">Wildcards: 0</span>
       <span class="uro-stat-pill">Exact: 0</span>
@@ -3061,15 +3040,15 @@ body.theme-light .clean-topbar { background: rgba(248, 250, 252, 0.95) !importan
   </div>
 
   <div class="uro-actions">
-    <button type="button" class="btn-glow-primary" onclick="uroApplyAllAndGenerate()">Apply Scope &amp; Generate Pipeline</button>
-    <button type="button" class="btn-terminal-secondary" onclick="uroCopyScript()">Copy Script</button>
-    <button type="button" class="btn-terminal-secondary" onclick="uroDownloadScript('bash')">Export Bash (.sh)</button>
+    <button type="button" class="btn-glow-primary" onclick="uroDownloadScript('bash')">Export Bash (.sh)</button>
     <button type="button" class="btn-terminal-secondary" onclick="uroDownloadScript('ps1')">Export PowerShell (.ps1)</button>
+    <button type="button" class="btn-terminal-secondary" onclick="uroCopyScript()">Copy Script</button>
+    <button type="button" class="btn-terminal-secondary" id="uroTogglePreviewBtn" onclick="uroTogglePreview()">Preview Script</button>
   </div>
 
-  <div class="cmd-panel" style="margin-top:14px;">
-    <div class="cmd-panel-head">UNIFIED PIPELINE RUNNER <span id="uroOutLabel">— awaiting scope input —</span></div>
-    <pre style="max-height:300px;overflow:auto;"><code id="uroOutputCode">// Paste in-scope targets above and click "Apply Scope & Generate Pipeline".</code></pre>
+  <div class="cmd-panel" id="uroPreviewPanel" style="margin-top:12px;display:none;">
+    <div class="cmd-panel-head">UNIFIED PIPELINE SCRIPT <span id="uroOutLabel">— awaiting targets —</span></div>
+    <pre style="max-height:280px;overflow:auto;"><code id="uroOutputCode">// Apply targets in the Scope Ingestion box above to generate the All-in-One pipeline.</code></pre>
   </div>
 </div>
 
@@ -10393,11 +10372,10 @@ document.addEventListener('DOMContentLoaded', ()=>{
 (function() {
   window.URO_RAW_SCOPE = '';
 
-  function uroParseScope(overrideRaw) {
-    var inEl = document.getElementById('uroInScope');
-    var raw = typeof overrideRaw === 'string' ? overrideRaw : (inEl ? inEl.value : '');
+  function uroParseScope() {
+    var raw = window.URO_RAW_SCOPE || (typeof DOMAINS !== 'undefined' ? DOMAINS.join('\n') : '');
     var outRaw = (document.getElementById('uroOutScope') || {}).value || '';
-    var wildcards = [], exact = [], paths = [], ips = [], excludes = [], allHosts = [];
+    var wildcards = [], exact = [], paths = [], ips = [], excludes = [];
     var ipRe = /^(?:\d{1,3}\.){3}\d{1,3}(?:\/\d{1,2})?$/;
 
     raw.split(/[\r\n,]+/).forEach(function(line) {
@@ -10409,16 +10387,20 @@ document.addEventListener('DOMContentLoaded', ()=>{
       } else if (s.startsWith('*.')) {
         var root = s.slice(2).split('/')[0];
         if (root && wildcards.indexOf(root) === -1) wildcards.push(root);
-        if (root && allHosts.indexOf(root) === -1) allHosts.push(root);
       } else if (s.indexOf('/') !== -1) {
         if (paths.indexOf(s) === -1) paths.push(s);
-        var hostOnly = s.split('/')[0];
-        if (hostOnly && allHosts.indexOf(hostOnly) === -1) allHosts.push(hostOnly);
       } else {
         if (exact.indexOf(s) === -1) exact.push(s);
-        if (allHosts.indexOf(s) === -1) allHosts.push(s);
       }
     });
+
+    if (typeof DOMAINS !== 'undefined') {
+      DOMAINS.forEach(function(d) {
+        if (wildcards.indexOf(d) === -1 && exact.indexOf(d) === -1 && ips.indexOf(d) === -1) {
+          exact.push(d);
+        }
+      });
+    }
 
     outRaw.split(/[\r\n,]+/).forEach(function(line) {
       var s = line.trim();
@@ -10435,20 +10417,17 @@ document.addEventListener('DOMContentLoaded', ()=>{
         '<span class="uro-stat-pill">Paths: ' + paths.length + '</span>' +
         '<span class="uro-stat-pill">IPs: ' + ips.length + '</span>';
     }
-    return { wildcards: wildcards, exact: exact, paths: paths, ips: ips, excludes: excludes, allHosts: allHosts };
+    return { wildcards: wildcards, exact: exact, paths: paths, ips: ips, excludes: excludes };
   }
 
   function uroBuildBash(cfg, parsed) {
-    var outDir = cfg.program.replace(/[^a-zA-Z0-9 -]/g, '').trim() || 'Recon Output';
+    var outDir = cfg.program.replace(/[^a-zA-Z0-9 -]/g, '').trim() || 'Recon Engagement';
     var hdrFlag = cfg.header ? (' -H "' + cfg.header.replace(/"/g, '\\"') + '"') : '';
     var lines = [
       '#!/usr/bin/env bash',
       'set -euo pipefail',
       '',
-      '# ============================================================================',
-      '# ReconForge Universal All-in-One Pipeline — ' + cfg.program,
-      '# Non-intrusive, scope-aware multi-target recon & single-report consolidation',
-      '# ============================================================================',
+      '# ReconForge Unified All-in-One Pipeline — ' + cfg.program,
       'OUT_DIR="' + outDir + '"',
       'mkdir -p "$OUT_DIR/raw"',
       '',
@@ -10548,19 +10527,19 @@ document.addEventListener('DOMContentLoaded', ()=>{
     lines.push('  cat "$OUT_DIR/raw/nuclei.txt" 2>/dev/null || echo "None"');
     lines.push('  echo "\x60\x60\x60"');
     lines.push('  echo ""');
-    lines.push('  echo "## 3. Sample Discovered URLs & JS Endpoints (Top 200)"');
+    lines.push('  echo "## 3. Sample Discovered URLs & Endpoints (Top 200)"');
     lines.push('  echo "\x60\x60\x60"');
     lines.push('  head -n 200 "$OUT_DIR/raw/all-urls.txt" 2>/dev/null || true');
     lines.push('  echo "\x60\x60\x60"');
     lines.push('} > "$REPORT"');
-    lines.push('echo "[+] Done! Final All-in-One Report: $REPORT"');
+    lines.push('echo "[+] Done! Report saved to: $REPORT"');
     return lines.join('\n');
   }
 
   function uroBuildPs1(cfg, parsed) {
-    var outDir = cfg.program.replace(/[^a-zA-Z0-9 -]/g, '').trim() || 'Recon Output';
+    var outDir = cfg.program.replace(/[^a-zA-Z0-9 -]/g, '').trim() || 'Recon Engagement';
     var lines = [
-      '# ReconForge Universal All-in-One Pipeline (PowerShell) — ' + cfg.program,
+      '# ReconForge Unified All-in-One Pipeline (PowerShell) — ' + cfg.program,
       '$ErrorActionPreference = "Continue"',
       '$OutDir = "' + outDir + '"',
       'New-Item -ItemType Directory -Force -Path "$OutDir\\raw" | Out-Null',
@@ -10582,7 +10561,6 @@ document.addEventListener('DOMContentLoaded', ()=>{
       '  foreach ($d in $Wildcards) { $Subs += assetfinder --subs-only $d }',
       '}',
       '$AllHosts = ($Subs + $Exact) | Where-Object { $_ -and $_.Trim() -ne "" } | Sort-Object -Unique',
-      '$AllHosts | Set-Content "$OutDir\\raw\\all-hosts.txt"',
       '$ProbeInput = ($AllHosts + $IPs + $Paths) | Where-Object { $_ -and $_.Trim() -ne "" } | Sort-Object -Unique',
       '$ProbeInput | Set-Content "$OutDir\\raw\\probe-input.txt"',
       '',
@@ -10620,10 +10598,9 @@ document.addEventListener('DOMContentLoaded', ()=>{
 
   function uroGetCfg() {
     return {
-      program: (document.getElementById('uroProgramName') || {}).value || 'Target Program',
+      program: (document.getElementById('uroProgramName') || {}).value || 'Recon Engagement',
       header: ((document.getElementById('uroHeader') || {}).value || '').trim(),
       rl: parseInt((document.getElementById('uroRateLimit') || {}).value || '25', 10) || 25,
-      os: (document.getElementById('uroOsSelect') || {}).value || 'bash',
       subfinder: !!(document.getElementById('uroUseSubfinder') || {}).checked,
       assetfinder: !!(document.getElementById('uroUseAssetfinder') || {}).checked,
       dnsx: !!(document.getElementById('uroUseDnsx') || {}).checked,
@@ -10637,45 +10614,30 @@ document.addEventListener('DOMContentLoaded', ()=>{
   window.uroGenerate = function(forceOs) {
     var parsed = uroParseScope();
     var cfg = uroGetCfg();
-    var targetOs = forceOs || cfg.os;
+    var targetOs = forceOs || 'bash';
     var script = targetOs === 'ps1' ? uroBuildPs1(cfg, parsed) : uroBuildBash(cfg, parsed);
     var outEl = document.getElementById('uroOutputCode');
     var lblEl = document.getElementById('uroOutLabel');
+    var total = parsed.wildcards.length + parsed.exact.length + parsed.paths.length + parsed.ips.length;
     if (outEl) outEl.textContent = script;
-    if (lblEl) lblEl.textContent = (targetOs === 'ps1' ? 'PowerShell (.ps1)' : 'Bash (.sh)') + ' — ' + (parsed.allHosts.length + parsed.ips.length) + ' targets';
+    if (lblEl) lblEl.textContent = (targetOs === 'ps1' ? 'PowerShell (.ps1)' : 'Bash (.sh)') + ' — ' + total + ' assets';
     return script;
   };
 
-  window.uroApplyAllAndGenerate = function() {
-    var parsed = uroParseScope();
-    var combined = parsed.allHosts.concat(parsed.ips);
-    if (combined.length > 0 && typeof applyDomainEverywhere === 'function') {
-      DOMAINS = combined.slice();
-      applyDomainEverywhere(DOMAINS);
-      if (typeof showHudToast === 'function') {
-        showHudToast('ALL 30 PHASES SYNCED', 'Injected ' + DOMAINS.length + ' in-scope targets across every phase & pipeline', DOMAINS.slice(0, 5).join(', '));
-      }
-    }
-    var statusEl = document.getElementById('uroSyncStatus');
-    if (statusEl) statusEl.textContent = 'SYNCED: ' + combined.length + ' TARGETS (30 PHASES)';
-    return window.uroGenerate();
-  };
-
-  window.uroPullFromMainScope = function() {
-    var inEl = document.getElementById('uroInScope');
-    var mainInput = document.getElementById('domainInput');
-    var source = (mainInput && mainInput.value.trim()) ? mainInput.value.trim() : (typeof DOMAINS !== 'undefined' && DOMAINS.length ? DOMAINS.join('\n') : '');
-    if (inEl && source) {
-      inEl.value = source;
-      uroParseScope();
-      window.uroGenerate();
-    }
+  window.uroTogglePreview = function() {
+    var panel = document.getElementById('uroPreviewPanel');
+    var btn = document.getElementById('uroTogglePreviewBtn');
+    if (!panel) return;
+    var show = panel.style.display === 'none';
+    panel.style.display = show ? 'block' : 'none';
+    if (btn) btn.textContent = show ? 'Hide Preview' : 'Preview Script';
+    if (show) window.uroGenerate('bash');
   };
 
   window.uroCopyScript = function() {
-    var txt = window.uroGenerate();
+    var txt = window.uroGenerate('bash');
     if (navigator.clipboard) navigator.clipboard.writeText(txt);
-    if (typeof showHudToast === 'function') showHudToast('COPIED', 'All-in-One Pipeline script copied to clipboard', '');
+    if (typeof showHudToast === 'function') showHudToast('COPIED', 'Unified Recon Pipeline copied to clipboard', '');
   };
 
   window.uroDownloadScript = function(osType) {
@@ -10690,21 +10652,24 @@ document.addEventListener('DOMContentLoaded', ()=>{
     document.body.removeChild(a);
   };
 
-  // Two-way hook: when main applyDomainEverywhere or clearAllTargets runs, sync URO automatically
+  // Capture raw scope lines from #domainInput before runForDomain clears it
+  var di = document.getElementById('domainInput');
+  var dab = document.getElementById('domainApplyBtn');
+  if (di && dab) {
+    dab.addEventListener('click', function() {
+      if (di.value && di.value.trim()) {
+        window.URO_RAW_SCOPE = (window.URO_RAW_SCOPE ? window.URO_RAW_SCOPE + '\n' : '') + di.value.trim();
+      }
+    }, true);
+  }
+
   var origApply = window.applyDomainEverywhere;
   if (typeof origApply === 'function') {
     window.applyDomainEverywhere = function(domains) {
       origApply.apply(this, arguments);
-      var inEl = document.getElementById('uroInScope');
       var statusEl = document.getElementById('uroSyncStatus');
-      if (inEl && document.activeElement !== inEl && domains && domains.length) {
-        if (!inEl.value.trim() || window.URO_RAW_SCOPE !== inEl.value) {
-          inEl.value = domains.join('\n');
-        }
-        window.URO_RAW_SCOPE = inEl.value;
-      }
-      if (statusEl && domains) statusEl.textContent = 'SYNCED: ' + domains.length + ' TARGETS (30 PHASES)';
-      window.uroGenerate();
+      if (statusEl && domains) statusEl.textContent = 'SYNCED: ' + domains.length + ' TARGETS';
+      window.uroGenerate('bash');
     };
   }
 
@@ -10712,36 +10677,13 @@ document.addEventListener('DOMContentLoaded', ()=>{
   if (typeof origClear === 'function') {
     window.clearAllTargets = function() {
       origClear.apply(this, arguments);
-      var inEl = document.getElementById('uroInScope');
+      window.URO_RAW_SCOPE = '';
       var statusEl = document.getElementById('uroSyncStatus');
-      if (inEl) inEl.value = '';
       if (statusEl) statusEl.textContent = 'SYNCED: 0 TARGETS';
-      uroParseScope('');
+      uroParseScope();
+      window.uroGenerate('bash');
     };
   }
-
-  document.addEventListener('DOMContentLoaded', function() {
-    var inEl = document.getElementById('uroInScope');
-    var outEl = document.getElementById('uroOutScope');
-    var fileEl = document.getElementById('uroScopeFile');
-    if (inEl) inEl.addEventListener('input', function() { uroParseScope(); });
-    if (outEl) outEl.addEventListener('input', function() { uroParseScope(); window.uroGenerate(); });
-    if (fileEl) {
-      fileEl.addEventListener('change', function(ev) {
-        var f = ev.target.files && ev.target.files[0];
-        if (!f) return;
-        var reader = new FileReader();
-        reader.onload = function(e) {
-          if (inEl) {
-            inEl.value = e.target.result || '';
-            window.URO_RAW_SCOPE = inEl.value;
-            window.uroApplyAllAndGenerate();
-          }
-        };
-        reader.readAsText(f);
-      });
-    }
-  });
 })();
 </script>
 
