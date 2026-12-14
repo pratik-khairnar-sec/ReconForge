@@ -2999,35 +2999,35 @@ body.theme-light .clean-topbar { background: rgba(248, 250, 252, 0.95) !importan
   <div class="hud-corner hud-br"></div>
 
   <div class="pm-header" style="margin-bottom:8px;">
-    <div class="pm-badge"><span class="pulse-dot"></span> ALL-IN-ONE ORCHESTRATOR</div>
-    <div class="pm-title">UNIVERSAL MULTI-TARGET RECON PIPELINE (SYNCED TO ALL 30 PHASES)</div>
+    <div class="pm-badge"><span class="pulse-dot"></span> PIPELINE ENGINE</div>
+    <div class="pm-title">UNIVERSAL ALL-IN-ONE RECON ORCHESTRATOR</div>
     <div class="pm-active-tag" id="uroSyncStatus">SYNCED: 0 TARGETS</div>
   </div>
-  <p class="phase-desc" style="margin:0 0 8px 0;">Paste or upload any program's full in-scope list. Applying targets here automatically injects them into <b>all 30 ReconForge phases, dork engines, and command blocks</b>, and generates a single chained pipeline that consolidates everything into <code>All In One Recon Report.md</code>.</p>
+  <p class="phase-desc" style="margin:0 0 8px 0;">Paste or upload any program's in-scope list. Targets automatically synchronize across <b>all 30 ReconForge phases, dork engines, and command blocks</b>, and compile into a unified single-report pipeline (<code>All In One Recon Report.md</code>).</p>
 
   <div class="uro-grid">
     <div>
-      <label class="uro-lbl" for="uroInScope">In-Scope Targets (Domains, *.Wildcards, Paths, IPs)</label>
-      <textarea id="uroInScope" class="uro-textarea" rows="7" placeholder="# Paste All Domains.txt or any program scope&#10;politico.eu&#10;*.bild.de&#10;*.welt.de&#10;dealer.prod.ps.axelspringer.de/purchases/*&#10;18.184.198.198"></textarea>
+      <label class="uro-lbl" for="uroInScope">In-Scope Assets (Domains, Wildcards, Paths, IPs)</label>
+      <textarea id="uroInScope" class="uro-textarea" rows="6" placeholder="# Paste scope file (comments ignored)&#10;example.com&#10;*.example.org&#10;app.example.net/api/*&#10;203.0.113.10"></textarea>
       <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-        <button type="button" class="btn-terminal-secondary" onclick="document.getElementById('uroScopeFile').click()">📁 Upload Scope .txt</button>
+        <button type="button" class="btn-terminal-secondary" onclick="document.getElementById('uroScopeFile').click()">Import Scope File</button>
         <input type="file" id="uroScopeFile" accept=".txt,.csv,.lst,.md" style="display:none;" />
-        <button type="button" class="btn-terminal-secondary" onclick="uroPullFromMainScope()">⬇ Pull from Scope Box Above</button>
+        <button type="button" class="btn-terminal-secondary" onclick="uroPullFromMainScope()">Sync from Scope Engine</button>
       </div>
     </div>
 
     <div>
       <label class="uro-lbl" for="uroOutScope">Out-of-Scope Exclusions (Optional)</label>
-      <textarea id="uroOutScope" class="uro-textarea" rows="3" placeholder="# Patterns to exclude from every stage&#10;*.axelspringer.com"></textarea>
+      <textarea id="uroOutScope" class="uro-textarea" rows="3" placeholder="# Domains or wildcard patterns to exclude&#10;*.outofscope.example.com"></textarea>
 
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;">
         <div>
-          <label class="uro-lbl" for="uroProgramName">Program Name</label>
-          <input type="text" id="uroProgramName" class="uro-input" value="Target Program" />
+          <label class="uro-lbl" for="uroProgramName">Engagement Name</label>
+          <input type="text" id="uroProgramName" class="uro-input" value="Recon Engagement" />
         </div>
         <div>
           <label class="uro-lbl" for="uroHeader">Custom Header (Optional)</label>
-          <input type="text" id="uroHeader" class="uro-input" value="X-Intigriti-Username: pratikkhairnarsec" />
+          <input type="text" id="uroHeader" class="uro-input" value="" placeholder="X-Bug-Bounty: researcher" />
         </div>
         <div>
           <label class="uro-lbl" for="uroRateLimit">Rate Limit (req/s)</label>
@@ -3051,7 +3051,7 @@ body.theme-light .clean-topbar { background: rgba(248, 250, 252, 0.95) !importan
     <label><input type="checkbox" id="uroUseHttpx" checked /> httpx</label>
     <label><input type="checkbox" id="uroUseKatana" checked /> katana</label>
     <label><input type="checkbox" id="uroUseGau" checked /> gau</label>
-    <label><input type="checkbox" id="uroUseNuclei" checked /> nuclei (safe)</label>
+    <label><input type="checkbox" id="uroUseNuclei" checked /> nuclei (non-intrusive)</label>
     <div class="uro-badge-row" id="uroStatsBadge">
       <span class="uro-stat-pill">Wildcards: 0</span>
       <span class="uro-stat-pill">Exact: 0</span>
@@ -3061,15 +3061,15 @@ body.theme-light .clean-topbar { background: rgba(248, 250, 252, 0.95) !importan
   </div>
 
   <div class="uro-actions">
-    <button type="button" class="btn-glow-primary" onclick="uroApplyAllAndGenerate()">⚡ Apply to All 30 Phases &amp; Generate Pipeline</button>
-    <button type="button" class="btn-terminal-secondary" onclick="uroCopyScript()">📋 Copy Script</button>
-    <button type="button" class="btn-terminal-secondary" onclick="uroDownloadScript('bash')">⬇ Unified Recon Pipeline.sh</button>
-    <button type="button" class="btn-terminal-secondary" onclick="uroDownloadScript('ps1')">⬇ Unified Recon Pipeline.ps1</button>
+    <button type="button" class="btn-glow-primary" onclick="uroApplyAllAndGenerate()">Apply Scope &amp; Generate Pipeline</button>
+    <button type="button" class="btn-terminal-secondary" onclick="uroCopyScript()">Copy Script</button>
+    <button type="button" class="btn-terminal-secondary" onclick="uroDownloadScript('bash')">Export Bash (.sh)</button>
+    <button type="button" class="btn-terminal-secondary" onclick="uroDownloadScript('ps1')">Export PowerShell (.ps1)</button>
   </div>
 
   <div class="cmd-panel" style="margin-top:14px;">
-    <div class="cmd-panel-head">ALL-IN-ONE UNIFIED PIPELINE SCRIPT <span id="uroOutLabel">— paste scope &amp; click Apply —</span></div>
-    <pre style="max-height:340px;overflow:auto;"><code id="uroOutputCode">// Paste your in-scope domains above and click "Apply to All 30 Phases & Generate Pipeline".</code></pre>
+    <div class="cmd-panel-head">UNIFIED PIPELINE RUNNER <span id="uroOutLabel">— awaiting scope input —</span></div>
+    <pre style="max-height:300px;overflow:auto;"><code id="uroOutputCode">// Paste in-scope targets above and click "Apply Scope & Generate Pipeline".</code></pre>
   </div>
 </div>
 
