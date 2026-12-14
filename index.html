@@ -1,4 +1,5 @@
-<!DOCTYPE html>
+<!DOCTYPh kar jo chiye sab insta kar and popup de me karta hu theek he 
+ html>
 <html lang="en">
 <head>
 <script>
@@ -2904,6 +2905,74 @@ body.theme-light .clean-topbar { background: rgba(248, 250, 252, 0.95) !importan
         <div class="pm-badge-count">12 Phases</div>
       </button>
     </div>
+  </div>
+
+
+  <!-- UNIVERSAL UNIFIED RECON ORCHESTRATOR (PHASE 00) -->
+  <div class="phase" id="p0" style="border:1px solid rgba(239,68,68,0.45);background:linear-gradient(180deg,rgba(239,68,68,0.06),rgba(15,20,34,0.95));border-radius:12px;padding:22px;margin-bottom:28px;">
+    <div class="phase-head">
+      <span class="tag">PHASE 00</span>
+      <h2>Universal Scope-to-All-in-One Recon Orchestrator</h2>
+      <span class="impact impact-crit">ALL-IN-ONE ENGINE</span>
+    </div>
+    <p class="phase-desc">Paste or upload any bug bounty program's in-scope list (wildcards, exact domains, path-restricted URLs, IPs). ReconForge classifies every asset, chains subfinder + assetfinder + dnsx + httpx + katana + gau + non-intrusive nuclei, filters out-of-scope targets, and consolidates everything into a single All-in-One report.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:14px;">
+      <div>
+        <label style="display:block;font-size:12px;font-weight:700;color:#fca5a5;margin-bottom:6px;">IN-SCOPE TARGETS (Domains, *.Wildcards, URLs, IPs)</label>
+        <textarea id="uroInScope" rows="8" placeholder="# Paste All Domains.txt or any program scope&#10;politico.eu&#10;*.bild.de&#10;*.welt.de&#10;dealer.prod.ps.axelspringer.de/purchases/*&#10;18.184.198.198" style="width:100%;background:#07090e;color:#e2e8f0;border:1px solid rgba(239,68,68,0.35);border-radius:8px;padding:10px;font-family:monospace;font-size:12px;resize:vertical;"></textarea>
+        <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <input type="file" id="uroScopeFile" accept=".txt,.csv,.lst" style="font-size:11px;color:#cbd5e1;" />
+        </div>
+      </div>
+
+      <div>
+        <label style="display:block;font-size:12px;font-weight:700;color:#fca5a5;margin-bottom:6px;">OUT-OF-SCOPE EXCLUSIONS (Optional)</label>
+        <textarea id="uroOutScope" rows="4" placeholder="# Domains/patterns to exclude&#10;*.axelspringer.com" style="width:100%;background:#07090e;color:#e2e8f0;border:1px solid rgba(239,68,68,0.25);border-radius:8px;padding:10px;font-family:monospace;font-size:12px;resize:vertical;"></textarea>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;">
+          <div>
+            <label style="display:block;font-size:11px;color:#94a3b8;margin-bottom:4px;">Program Name</label>
+            <input type="text" id="uroProgramName" value="Target Program" style="width:100%;background:#07090e;color:#e2e8f0;border:1px solid rgba(239,68,68,0.25);border-radius:6px;padding:7px 10px;font-size:12px;" />
+          </div>
+          <div>
+            <label style="display:block;font-size:11px;color:#94a3b8;margin-bottom:4px;">Custom Header (Optional)</label>
+            <input type="text" id="uroHeader" value="X-Intigriti-Username: pratikkhairnarsec" style="width:100%;background:#07090e;color:#e2e8f0;border:1px solid rgba(239,68,68,0.25);border-radius:6px;padding:7px 10px;font-size:12px;" />
+          </div>
+          <div>
+            <label style="display:block;font-size:11px;color:#94a3b8;margin-bottom:4px;">Rate Limit (req/s)</label>
+            <input type="number" id="uroRateLimit" value="25" min="1" max="200" style="width:100%;background:#07090e;color:#e2e8f0;border:1px solid rgba(239,68,68,0.25);border-radius:6px;padding:7px 10px;font-size:12px;" />
+          </div>
+          <div>
+            <label style="display:block;font-size:11px;color:#94a3b8;margin-bottom:4px;">OS Runner Format</label>
+            <select id="uroOsSelect" style="width:100%;background:#07090e;color:#e2e8f0;border:1px solid rgba(239,68,68,0.25);border-radius:6px;padding:7px 10px;font-size:12px;">
+              <option value="bash">Linux / macOS / WSL (Bash .sh)</option>
+              <option value="ps1">Windows PowerShell (.ps1)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:14px;padding:10px 12px;background:#07090e;border:1px solid rgba(239,68,68,0.2);border-radius:8px;font-size:12px;">
+      <label><input type="checkbox" id="uroUseSubfinder" checked /> subfinder</label>
+      <label><input type="checkbox" id="uroUseAssetfinder" checked /> assetfinder</label>
+      <label><input type="checkbox" id="uroUseDnsx" checked /> dnsx</label>
+      <label><input type="checkbox" id="uroUseHttpx" checked /> httpx</label>
+      <label><input type="checkbox" id="uroUseKatana" checked /> katana</label>
+      <label><input type="checkbox" id="uroUseGau" checked /> gau</label>
+      <label><input type="checkbox" id="uroUseNuclei" checked /> nuclei (safe: exposures,misconfig,takeovers)</label>
+      <span id="uroStatsBadge" style="margin-left:auto;color:#fca5a5;font-weight:700;">Wildcards: 0 | Exact: 0 | Paths: 0 | IPs: 0</span>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;">
+      <button type="button" onclick="uroGenerate()" style="background:#ef4444;color:#fff;border:none;border-radius:6px;padding:9px 16px;font-weight:700;cursor:pointer;">Generate All-in-One Pipeline</button>
+      <button type="button" onclick="uroCopyScript()" style="background:#1e293b;color:#e2e8f0;border:1px solid rgba(239,68,68,0.35);border-radius:6px;padding:9px 16px;font-weight:600;cursor:pointer;">Copy Script</button>
+      <button type="button" onclick="uroDownloadScript('bash')" style="background:#0f172a;color:#fca5a5;border:1px solid rgba(239,68,68,0.35);border-radius:6px;padding:9px 16px;font-weight:600;cursor:pointer;">Download Unified Recon Pipeline.sh</button>
+      <button type="button" onclick="uroDownloadScript('ps1')" style="background:#0f172a;color:#fca5a5;border:1px solid rgba(239,68,68,0.35);border-radius:6px;padding:9px 16px;font-weight:600;cursor:pointer;">Download Unified Recon Pipeline.ps1</button>
+    </div>
+
+    <pre style="margin-top:14px;max-height:360px;overflow:auto;background:#05070b;border:1px solid rgba(239,68,68,0.25);border-radius:8px;padding:12px;"><code id="uroOutputCode"># Paste your in-scope domains above and click "Generate All-in-One Pipeline".</code></pre>
   </div>
 
 <div class="toc">
@@ -10220,6 +10289,292 @@ document.addEventListener('DOMContentLoaded', ()=>{
     </div>
   </div>
 </div>
+
+
+<script>
+(function() {
+  function uroParseScope() {
+    var raw = (document.getElementById('uroInScope') || {}).value || '';
+    var outRaw = (document.getElementById('uroOutScope') || {}).value || '';
+    var wildcards = [], exact = [], paths = [], ips = [], excludes = [];
+    var ipRe = /^(?:\d{1,3}\.){3}\d{1,3}(?:\/\d{1,2})?$/;
+
+    raw.split(/\r?\n/).forEach(function(line) {
+      var s = line.trim();
+      if (!s || s.startsWith('#')) return;
+      s = s.replace(/^https?:\/\//i, '').replace(/\/+$/, '');
+      if (ipRe.test(s)) {
+        if (ips.indexOf(s) === -1) ips.push(s);
+      } else if (s.startsWith('*.')) {
+        var root = s.slice(2).split('/')[0];
+        if (root && wildcards.indexOf(root) === -1) wildcards.push(root);
+      } else if (s.indexOf('/') !== -1) {
+        if (paths.indexOf(s) === -1) paths.push(s);
+      } else {
+        if (exact.indexOf(s) === -1) exact.push(s);
+      }
+    });
+
+    outRaw.split(/\r?\n/).forEach(function(line) {
+      var s = line.trim();
+      if (!s || s.startsWith('#')) return;
+      s = s.replace(/^https?:\/\//i, '').replace(/\/+$/, '');
+      if (excludes.indexOf(s) === -1) excludes.push(s);
+    });
+
+    var badge = document.getElementById('uroStatsBadge');
+    if (badge) {
+      badge.textContent = 'Wildcards: ' + wildcards.length + ' | Exact: ' + exact.length + ' | Paths: ' + paths.length + ' | IPs: ' + ips.length;
+    }
+    return { wildcards: wildcards, exact: exact, paths: paths, ips: ips, excludes: excludes };
+  }
+
+  function uroBuildBash(cfg, parsed) {
+    var outDir = cfg.program.replace(/[^a-zA-Z0-9 -]/g, '').trim() || 'Recon Output';
+    var hdrFlag = cfg.header ? (' -H "' + cfg.header.replace(/"/g, '\\"') + '"') : '';
+    var lines = [
+      '#!/usr/bin/env bash',
+      'set -euo pipefail',
+      '',
+      '# ============================================================================',
+      '# ReconForge Universal All-in-One Pipeline — ' + cfg.program,
+      '# Non-intrusive, scope-aware multi-target recon & single-report consolidation',
+      '# ============================================================================',
+      'OUT_DIR="' + outDir + '"',
+      'mkdir -p "$OUT_DIR/raw"',
+      '',
+      'cat << \'EOF\' > "$OUT_DIR/raw/wildcards.txt"',
+      parsed.wildcards.join('\n'),
+      'EOF',
+      'cat << \'EOF\' > "$OUT_DIR/raw/exact.txt"',
+      parsed.exact.join('\n'),
+      'EOF',
+      'cat << \'EOF\' > "$OUT_DIR/raw/paths.txt"',
+      parsed.paths.join('\n'),
+      'EOF',
+      'cat << \'EOF\' > "$OUT_DIR/raw/ips.txt"',
+      parsed.ips.join('\n'),
+      'EOF',
+      ''
+    ];
+
+    lines.push(': > "$OUT_DIR/raw/subdomains.raw.txt"');
+    if (cfg.subfinder) {
+      lines.push('if [ -s "$OUT_DIR/raw/wildcards.txt" ] && command -v subfinder >/dev/null 2>&1; then');
+      lines.push('  subfinder -dL "$OUT_DIR/raw/wildcards.txt" -all -silent >> "$OUT_DIR/raw/subdomains.raw.txt" || true');
+      lines.push('fi');
+    }
+    if (cfg.assetfinder) {
+      lines.push('if [ -s "$OUT_DIR/raw/wildcards.txt" ] && command -v assetfinder >/dev/null 2>&1; then');
+      lines.push('  while read -r d; do [ -n "$d" ] && assetfinder --subs-only "$d" >> "$OUT_DIR/raw/subdomains.raw.txt" || true; done < "$OUT_DIR/raw/wildcards.txt"');
+      lines.push('fi');
+    }
+    lines.push('cat "$OUT_DIR/raw/exact.txt" >> "$OUT_DIR/raw/subdomains.raw.txt"');
+    lines.push('sort -u "$OUT_DIR/raw/subdomains.raw.txt" | sed "/^$/d" > "$OUT_DIR/raw/all-hosts.txt"');
+
+    if (parsed.excludes.length > 0) {
+      var excRegex = parsed.excludes.map(function(e) {
+        return e.replace(/\./g, '\\.').replace(/\*/g, '.*');
+      }).join('|');
+      lines.push('grep -Ev "^(' + excRegex + ')$" "$OUT_DIR/raw/all-hosts.txt" > "$OUT_DIR/raw/filtered-hosts.txt" || true');
+      lines.push('mv "$OUT_DIR/raw/filtered-hosts.txt" "$OUT_DIR/raw/all-hosts.txt"');
+    }
+
+    if (cfg.dnsx) {
+      lines.push('if command -v dnsx >/dev/null 2>&1; then');
+      lines.push('  dnsx -l "$OUT_DIR/raw/all-hosts.txt" -silent -o "$OUT_DIR/raw/resolved-hosts.txt" || cp "$OUT_DIR/raw/all-hosts.txt" "$OUT_DIR/raw/resolved-hosts.txt"');
+      lines.push('else cp "$OUT_DIR/raw/all-hosts.txt" "$OUT_DIR/raw/resolved-hosts.txt"; fi');
+    } else {
+      lines.push('cp "$OUT_DIR/raw/all-hosts.txt" "$OUT_DIR/raw/resolved-hosts.txt"');
+    }
+
+    lines.push('cat "$OUT_DIR/raw/resolved-hosts.txt" "$OUT_DIR/raw/ips.txt" "$OUT_DIR/raw/paths.txt" | sed "/^$/d" | sort -u > "$OUT_DIR/raw/probe-input.txt"');
+
+    if (cfg.httpx) {
+      lines.push('if command -v httpx >/dev/null 2>&1; then');
+      lines.push('  httpx -l "$OUT_DIR/raw/probe-input.txt" -sc -title -td -cdn -rl ' + cfg.rl + hdrFlag + ' -silent -o "$OUT_DIR/raw/httpx.txt" || true');
+      lines.push('  awk "{print \\$1}" "$OUT_DIR/raw/httpx.txt" | sort -u > "$OUT_DIR/Consolidated Live Targets.txt"');
+      lines.push('else cp "$OUT_DIR/raw/probe-input.txt" "$OUT_DIR/Consolidated Live Targets.txt"; fi');
+    } else {
+      lines.push('cp "$OUT_DIR/raw/probe-input.txt" "$OUT_DIR/Consolidated Live Targets.txt"');
+    }
+
+    lines.push(': > "$OUT_DIR/raw/urls.raw.txt"');
+    if (cfg.katana) {
+      lines.push('if [ -s "$OUT_DIR/Consolidated Live Targets.txt" ] && command -v katana >/dev/null 2>&1; then');
+      lines.push('  katana -list "$OUT_DIR/Consolidated Live Targets.txt" -d 2 -rl ' + cfg.rl + hdrFlag + ' -silent >> "$OUT_DIR/raw/urls.raw.txt" || true');
+      lines.push('fi');
+    }
+    if (cfg.gau) {
+      lines.push('if [ -s "$OUT_DIR/raw/resolved-hosts.txt" ] && command -v gau >/dev/null 2>&1; then');
+      lines.push('  cat "$OUT_DIR/raw/resolved-hosts.txt" | gau --threads 5 >> "$OUT_DIR/raw/urls.raw.txt" || true');
+      lines.push('fi');
+    }
+    lines.push('sort -u "$OUT_DIR/raw/urls.raw.txt" > "$OUT_DIR/raw/all-urls.txt"');
+
+    if (cfg.nuclei) {
+      lines.push('if [ -s "$OUT_DIR/Consolidated Live Targets.txt" ] && command -v nuclei >/dev/null 2>&1; then');
+      lines.push('  nuclei -l "$OUT_DIR/Consolidated Live Targets.txt" -tags exposure,misconfig,takeover -severity low,medium,high,critical -rl ' + cfg.rl + hdrFlag + ' -silent -o "$OUT_DIR/raw/nuclei.txt" || true');
+      lines.push('fi');
+    }
+
+    lines.extend ? null : null;
+    lines.push('');
+    lines.push('# --- Consolidate into Single All-in-One Report & JSON ---');
+    lines.push('REPORT="$OUT_DIR/All In One Recon Report.md"');
+    lines.push('{');
+    lines.push('  echo "# All-in-One Recon Report — ' + cfg.program + '"');
+    lines.push('  echo ""');
+    lines.push('  echo "- **Generated:** $(date -u +%Y-%m-%dT%H:%M:%SZ)"');
+    lines.push('  echo "- **Resolved Hosts:** $(wc -l < "$OUT_DIR/raw/resolved-hosts.txt" 2>/dev/null || echo 0)"');
+    lines.push('  echo "- **Live Targets:** $(wc -l < "$OUT_DIR/Consolidated Live Targets.txt" 2>/dev/null || echo 0)"');
+    lines.push('  echo "- **Discovered URLs:** $(wc -l < "$OUT_DIR/raw/all-urls.txt" 2>/dev/null || echo 0)"');
+    lines.push('  echo "- **Nuclei Findings:** $(wc -l < "$OUT_DIR/raw/nuclei.txt" 2>/dev/null || echo 0)"');
+    lines.push('  echo ""');
+    lines.push('  echo "## 1. Live Targets (httpx)"');
+    lines.push('  echo "\`\`\`"');
+    lines.push('  cat "$OUT_DIR/raw/httpx.txt" 2>/dev/null || cat "$OUT_DIR/Consolidated Live Targets.txt"');
+    lines.push('  echo "\`\`\`"');
+    lines.push('  echo ""');
+    lines.push('  echo "## 2. Nuclei Findings (Non-Intrusive)"');
+    lines.push('  echo "\`\`\`"');
+    lines.push('  cat "$OUT_DIR/raw/nuclei.txt" 2>/dev/null || echo "None"');
+    lines.push('  echo "\`\`\`"');
+    lines.push('  echo ""');
+    lines.push('  echo "## 3. Sample Discovered URLs & JS Endpoints (Top 200)"');
+    lines.push('  echo "\`\`\`"');
+    lines.push('  head -n 200 "$OUT_DIR/raw/all-urls.txt" 2>/dev/null || true');
+    lines.push('  echo "\`\`\`"');
+    lines.push('} > "$REPORT"');
+    lines.push('echo "[+] Done! Final All-in-One Report: $REPORT"');
+    return lines.join('\n');
+  }
+
+  function uroBuildPs1(cfg, parsed) {
+    var outDir = cfg.program.replace(/[^a-zA-Z0-9 -]/g, '').trim() || 'Recon Output';
+    var lines = [
+      '# ReconForge Universal All-in-One Pipeline (PowerShell) — ' + cfg.program,
+      '$ErrorActionPreference = "Continue"',
+      '$OutDir = "' + outDir + '"',
+      'New-Item -ItemType Directory -Force -Path "$OutDir\\raw" | Out-Null',
+      '',
+      '$Wildcards = @(' + parsed.wildcards.map(function(x){return '"'+x+'"';}).join(', ') + ')',
+      '$Exact = @(' + parsed.exact.map(function(x){return '"'+x+'"';}).join(', ') + ')',
+      '$Paths = @(' + parsed.paths.map(function(x){return '"'+x+'"';}).join(', ') + ')',
+      '$IPs = @(' + parsed.ips.map(function(x){return '"'+x+'"';}).join(', ') + ')',
+      '$Wildcards | Set-Content "$OutDir\\raw\\wildcards.txt"',
+      '$Exact | Set-Content "$OutDir\\raw\\exact.txt"',
+      '$Paths | Set-Content "$OutDir\\raw\\paths.txt"',
+      '$IPs | Set-Content "$OutDir\\raw\\ips.txt"',
+      '',
+      '$Subs = @()',
+      'if ($Wildcards.Count -gt 0 -and (Get-Command subfinder -ErrorAction SilentlyContinue)) {',
+      '  $Subs += subfinder -dL "$OutDir\\raw\\wildcards.txt" -all -silent',
+      '}',
+      'if ($Wildcards.Count -gt 0 -and (Get-Command assetfinder -ErrorAction SilentlyContinue)) {',
+      '  foreach ($d in $Wildcards) { $Subs += assetfinder --subs-only $d }',
+      '}',
+      '$AllHosts = ($Subs + $Exact) | Where-Object { $_ -and $_.Trim() -ne "" } | Sort-Object -Unique',
+      '$AllHosts | Set-Content "$OutDir\\raw\\all-hosts.txt"',
+      '$ProbeInput = ($AllHosts + $IPs + $Paths) | Where-Object { $_ -and $_.Trim() -ne "" } | Sort-Object -Unique',
+      '$ProbeInput | Set-Content "$OutDir\\raw\\probe-input.txt"',
+      '',
+      'if (Get-Command httpx -ErrorAction SilentlyContinue) {',
+      '  httpx -l "$OutDir\\raw\\probe-input.txt" -sc -title -td -cdn -rl ' + cfg.rl + (cfg.header ? ' -H "' + cfg.header + '"' : '') + ' -silent -o "$OutDir\\raw\\httpx.txt"',
+      '  Get-Content "$OutDir\\raw\\httpx.txt" | ForEach-Object { ($_ -split "\\s+")[0] } | Sort-Object -Unique | Set-Content "$OutDir\\Consolidated Live Targets.txt"',
+      '} else {',
+      '  Copy-Item "$OutDir\\raw\\probe-input.txt" "$OutDir\\Consolidated Live Targets.txt"',
+      '}',
+      '',
+      'if (Get-Command nuclei -ErrorAction SilentlyContinue) {',
+      '  nuclei -l "$OutDir\\Consolidated Live Targets.txt" -tags exposure,misconfig,takeover -severity low,medium,high,critical -rl ' + cfg.rl + (cfg.header ? ' -H "' + cfg.header + '"' : '') + ' -silent -o "$OutDir\\raw\\nuclei.txt"',
+      '}',
+      '',
+      '$ReportPath = "$OutDir\\All In One Recon Report.md"',
+      '$HttpxOut = if (Test-Path "$OutDir\\raw\\httpx.txt") { Get-Content "$OutDir\\raw\\httpx.txt" -Raw } else { "httpx not installed" }',
+      '$NucleiOut = if (Test-Path "$OutDir\\raw\\nuclei.txt") { Get-Content "$OutDir\\raw\\nuclei.txt" -Raw } else { "None" }',
+      '@"',
+      '# All-in-One Recon Report — ' + cfg.program,
+      '',
+      '## 1. Live Targets',
+      '\x60\x60\x60',
+      '$HttpxOut',
+      '\x60\x60\x60',
+      '',
+      '## 2. Nuclei Findings',
+      '\x60\x60\x60',
+      '$NucleiOut',
+      '\x60\x60\x60',
+      '"@ | Set-Content -Encoding UTF8 $ReportPath',
+      'Write-Host "[+] Done! Report saved to $ReportPath"'
+    ];
+    return lines.join('\n');
+  }
+
+  function uroGetCfg() {
+    return {
+      program: (document.getElementById('uroProgramName') || {}).value || 'Target Program',
+      header: ((document.getElementById('uroHeader') || {}).value || '').trim(),
+      rl: parseInt((document.getElementById('uroRateLimit') || {}).value || '25', 10) || 25,
+      os: (document.getElementById('uroOsSelect') || {}).value || 'bash',
+      subfinder: !!(document.getElementById('uroUseSubfinder') || {}).checked,
+      assetfinder: !!(document.getElementById('uroUseAssetfinder') || {}).checked,
+      dnsx: !!(document.getElementById('uroUseDnsx') || {}).checked,
+      httpx: !!(document.getElementById('uroUseHttpx') || {}).checked,
+      katana: !!(document.getElementById('uroUseKatana') || {}).checked,
+      gau: !!(document.getElementById('uroUseGau') || {}).checked,
+      nuclei: !!(document.getElementById('uroUseNuclei') || {}).checked
+    };
+  }
+
+  window.uroGenerate = function(forceOs) {
+    var parsed = uroParseScope();
+    var cfg = uroGetCfg();
+    var targetOs = forceOs || cfg.os;
+    var script = targetOs === 'ps1' ? uroBuildPs1(cfg, parsed) : uroBuildBash(cfg, parsed);
+    var outEl = document.getElementById('uroOutputCode');
+    if (outEl) outEl.textContent = script;
+    return script;
+  };
+
+  window.uroCopyScript = function() {
+    var txt = window.uroGenerate();
+    if (navigator.clipboard) navigator.clipboard.writeText(txt);
+  };
+
+  window.uroDownloadScript = function(osType) {
+    var txt = window.uroGenerate(osType);
+    var filename = osType === 'ps1' ? 'Unified Recon Pipeline.ps1' : 'Unified Recon Pipeline.sh';
+    var blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  };
+
+  document.addEventListener('DOMContentLoaded', function() {
+    var inEl = document.getElementById('uroInScope');
+    var outEl = document.getElementById('uroOutScope');
+    var fileEl = document.getElementById('uroScopeFile');
+    if (inEl) inEl.addEventListener('input', uroParseScope);
+    if (outEl) outEl.addEventListener('input', uroParseScope);
+    if (fileEl) {
+      fileEl.addEventListener('change', function(ev) {
+        var f = ev.target.files && ev.target.files[0];
+        if (!f) return;
+        var reader = new FileReader();
+        reader.onload = function(e) {
+          if (inEl) { inEl.value = e.target.result || ''; uroParseScope(); window.uroGenerate(); }
+        };
+        reader.readAsText(f);
+      });
+    }
+  });
+})();
+</script>
+
 
 </body>
 </html>
