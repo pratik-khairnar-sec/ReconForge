@@ -2969,7 +2969,7 @@ assetfinder --subs-only target.com | tee assetfinder.txt
 findomain -t target.com -u findomain.txt
 
 <span class="comment"># Amass passive enum</span>
-amass enum -passive -d target.com | cut -d']' -f 2 | awk '{print $1}' | sort -u > amass.txt
+amass enum -passive -d target.com -nocolor | grep -oE '([a-zA-Z0-9_-]+\.)+target\.com' | sort -u > amass.txt
 
 <span class="comment"># Chaos — ProjectDiscovery dataset</span>
 chaos -d target.com -silent | tee chaos.txt</code></pre></div></div></div>
@@ -3019,10 +3019,10 @@ echo target.com | alterx -pp word=/usr/share/seclists/Discovery/DNS/subdomains-t
     <div class="step"><div class="step-head"><div class="step-title"><span class="idx">06.</span>ASN → IP Discovery</div><div class="step-toggle">▼</div></div>
     <div class="step-body"><div class="step-body-inner"><pre><code>asnmap -d target.com | dnsx -silent -resp-only > asn_ips.txt</code></pre></div></div></div>
 
-    <div class="step"><div class="step-head"><div class="step-title"><span class="idx">07.</span>Amass Intel — Org / CIDR / ASN</div><div class="step-toggle">▼</div></div>
-    <div class="step-body"><div class="step-body-inner"><pre><code>amass intel -org "Target Organization"
-amass intel -active -cidr 192.168.1.0/24
-amass intel -active -asn 13335</code></pre></div></div></div>
+    <div class="step"><div class="step-head"><div class="step-title"><span class="idx">07.</span>Org / CIDR / ASN Mapping (asnmap + mapcidr)</div><div class="step-toggle">▼</div></div>
+    <div class="step-body"><div class="step-body-inner"><pre><code>asnmap -org "Target Organization" -silent
+asnmap -a AS13335 -silent
+mapcidr -cidr 192.168.1.0/24 -silent</code></pre></div></div></div>
   </div>
 
   <!-- PHASE 3 -->
@@ -3034,8 +3034,8 @@ amass intel -active -asn 13335</code></pre></div></div></div>
     <div class="step-body"><div class="step-body-inner"><pre><code>cat all_subdomains.txt | httpx -p 80,443,8080,8443,8000,8888 -sc -title -td -fr -o live_hosts.txt
 cat live_hosts.txt | awk '{print $1}' > live_urls.txt</code></pre></div></div></div>
 
-    <div class="step"><div class="step-head"><div class="step-title"><span class="idx">09.</span>Aquatone Screenshots</div><div class="step-toggle">▼</div></div>
-    <div class="step-body"><div class="step-body-inner"><pre><code>cat live_urls.txt | aquatone -out ~/aquatone/target_screenshots -threads 10</code></pre></div></div></div>
+    <div class="step"><div class="step-head"><div class="step-title"><span class="idx">09.</span>GoWitness v3 Visual Screenshots</div><div class="step-toggle">▼</div></div>
+    <div class="step-body"><div class="step-body-inner"><pre><code>gowitness scan file -f live_urls.txt --threads 10 --screenshot-path ./gowitness_screenshots</code></pre></div></div></div>
   </div>
 
   <!-- PHASE 4 -->
@@ -3269,11 +3269,11 @@ cat redirect_params.txt | qsreplace "https://evil.com" | httpx -silent -fr -mr "
     <div class="step-body"><div class="step-body-inner"><pre><code>cat target_live.txt | awk '{print $1}' | katana -ps -f qurl -silent | gf xss | uro | Gxss | dalfox pipe --silence</code></pre></div></div></div>
 
     <div class="step"><div class="step-head"><div class="step-title"><span class="idx">34.</span>Non-Standard Ports → CVE Scan Pipeline</div><div class="step-toggle">▼</div></div>
-    <div class="step-body"><div class="step-body-inner"><pre><code><span class="comment"># Subdomains se non-standard web ports & CVE scan, ek hi pipe me</span>
-chaos -d target.com -silent | httpx -silent -ip | awk '{print $NF}' | tr -d '[]' | sort -u | naabu -top-ports 1000 -silent | httpx -sc -title -silent | nuclei -t cves/ -severity critical,high</code></pre></div></div></div>
+    <div class="step-body"><div class="step-body-inner"><pre><code><span class="comment"># Subdomains to non-standard web ports and CVE scan in a single pipeline</span>
+chaos -d target.com -silent | httpx -silent -ip | awk '{print $NF}' | tr -d '[]' | sort -u | naabu -top-ports 1000 -silent | httpx -sc -title -silent | nuclei -tags cve -severity critical,high -rl 50</code></pre></div></div></div>
 
     <div class="step"><div class="step-head"><div class="step-title"><span class="idx">35.</span>Crawled Params → CRLF & Open Redirect Pipeline</div><div class="step-toggle">▼</div></div>
-    <div class="step-body"><div class="step-body-inner"><pre><code><span class="comment"># Crawled parameters se CRLF & Open Redirect verification</span>
+    <div class="step-body"><div class="step-body-inner"><pre><code><span class="comment"># Verify CRLF and Open Redirect from crawled parameters</span>
 cat all_clean_urls.txt | gf redirect | uro | nuclei -tags redirect</code></pre></div></div></div>
   </div>
 
@@ -3899,7 +3899,7 @@ site:linkedin.com/in "{username}"
 
     <div class="step"><div class="step-head"><div class="step-title"><span class="idx">92.</span>Email OSINT &amp; Breach/Leak Verification</div><div class="step-toggle">▼</div></div>
     <div class="step-body"><div class="step-body-inner"><pre><code><span class="comment"># theHarvester — pulls emails/subdomains from search engines + PGP + Shodan</span>
-theHarvester -d target.com -b all -f target_harvest
+theHarvester -d target.com -b crtsh,duckduckgo,hackertarget,rapiddns,urlscan -f target_harvest
 
 <span class="comment"># Holehe — checks if an email is registered on 120+ sites (password reset oracle)</span>
 python3 holehe.py target@example.com
@@ -5722,10 +5722,10 @@ phases.forEach((p,i)=>{
 
 // ---- tools grid ----
 const tools = ["subfinder","assetfinder","findomain","amass","crt.sh","chaos","github-subdomains",
-"shosubgo","alterx","dnsx","ffuf","asnmap","httpx","aquatone","katana","hakrawler","gau","waybackurls",
+"shosubgo","alterx","dnsx","ffuf","asnmap","httpx","gowitness","katana","hakrawler","gau","waybackurls",
 "urlfinder","gf","nuclei","arjun","dirsearch","wpscan","naabu","nmap","masscan","uro","Gxss","dalfox",
 "bxss","kxss","qsreplace","Corsy","CORScanner","subzy","curl","sqlmap","ghauri","SecretFinder","LinkFinder",
-"uncover","notify","interactsh","subjack","xnLinkFinder","ParamSpider","haktrails","dnsgen","trufflehog",
+"uncover","notify","interactsh","subzy","xnLinkFinder","ParamSpider","haktrails","dnsgen","trufflehog",
 "gitdumper","gittools","jwt-tool","jwt-cracker","feroxbuster","wfuzz","airixss","commix","SSRFmap",
 "testssl.sh","whatweb","wafw00f","cloud_enum","s3scanner","gitleaks","cariddi","jaeles","shortscan",
 "favUp","favirecon","FavFreak","GitDorker","dorks-eye","AWSBucketDump","gcpbucketbrute","GraphQLmap","InQL",
@@ -5832,7 +5832,7 @@ asnmap -d ${domain} | dnsx -silent -resp-only > asn_ips.txt
 # --- Phase 3: Live Host Probing ---
 cat all_subdomains.txt | httpx -p 80,443,8080,8443,8000,8888 -sc -title -td -fr -o live_hosts.txt
 cat live_hosts.txt | awk '{print $1}' > live_urls.txt
-cat live_urls.txt | aquatone -out ./aquatone_${domain} -threads 10
+gowitness scan file -f live_urls.txt --threads 10 --screenshot-path ./gowitness_${domain}
 
 # --- Phase 4: Crawling & Parameter Mining ---
 katana -list live_urls.txt -d 3 -jc -kf all -silent -o katana_urls.txt
@@ -5882,8 +5882,8 @@ const TOOL_MAJOR_STEPS = [
     cmd: d => `asnmap -d ${d} | dnsx -silent -resp-only > asn_ips_${d}.txt` },
   { tool: 'httpx',            comment: 'live host probing',
     cmd: d => `cat all_subdomains_${d}.txt | httpx -p 80,443,8080,8443,8000,8888 -sc -title -td -fr -o live_hosts_${d}.txt && awk '{print $1}' live_hosts_${d}.txt > live_urls_${d}.txt` },
-  { tool: 'Aquatone',         comment: 'visual recon',
-    cmd: d => `cat live_urls_${d}.txt | aquatone -out ./aquatone_${d} -threads 10` },
+  { tool: 'GoWitness v3',     comment: 'visual recon',
+    cmd: d => `gowitness scan file -f live_urls_${d}.txt --threads 10 --screenshot-path ./gowitness_${d}` },
   { tool: 'Katana',           comment: 'crawling',
     cmd: d => `katana -list live_urls_${d}.txt -d 3 -jc -kf all -silent -o katana_urls_${d}.txt` },
   { tool: 'gau',              comment: 'wayback/gau URLs',
@@ -8097,7 +8097,7 @@ declare -A GO_TOOLS=(
     ["ffuf"]="github.com/ffuf/ffuf/v2@latest"
     ["subjs"]="github.com/lc/subjs@latest"
     ["hakrawler"]="github.com/hakluke/hakrawler@latest"
-    ["aquatone"]="github.com/michenriksen/aquatone@latest"
+    ["gowitness"]="github.com/sensepost/gowitness@latest"
     ["gitleaks"]="github.com/zricethezav/gitleaks/v8@latest"
     ["amass"]="github.com/owasp-amass/amass/v4/...@master"
 )
